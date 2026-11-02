@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research repository, please cite it using the metadata below."
+title: "Robust Short-Term Electricity Demand Forecasting Under Data Quality Failures: An ERCOT Case Study"
+type: software
+authors:
+  - family-names: Ahmad
+    given-names: Faisal
+version: 0.1.0
+date-released: 2026-11-02
+institution: "The University of Texas at Arlington"

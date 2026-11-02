@@ -1,0 +1,44 @@
+{
+  "demand_mean": 46223.8238150717,
+  "demand_median": 43977.0,
+  "demand_min": 24763.0,
+  "demand_max": 85544.0,
+  "mean_temp_demand_pearson": 0.3250736700432392,
+  "mean_temp_demand_spearman": 0.36805146431052743,
+  "autocorrelation": {
+    "1": 0.9864016777829497,
+    "2": 0.948460739740073,
+    "3": 0.8912190502238543,
+    "6": 0.6568485888118059,
+    "12": 0.3626195317511614,
+    "24": 0.955523125724032,
+    "48": 0.9087653093920897,
+    "72": 0.8847507080904072,
+    "168": 0.8638909499583237,
+    "336": 0.8391635563817177
+  },
+  "uri": {
+    "hours": 312,
+    "valid_demand_hours": 312,
+    "peak_demand": 69215.0,
+    "min_mean_station_temp_c": -13.05
+  },
+  "summer_2023": {
+    "hours": 2928,
+    "peak_demand": 85432.0,
+    "max_mean_station_temp_c": 40.975,
+    "top_peak_day": "2023-08-10"
+  },
+  "representative_weeks": {
+    "winter": {
+      "week_start": "2019-02-04",
+      "mean_demand": 40898.375,
+      "mean_temp_c": 12.655357142857142
+    },
+    "summer": {
+      "week_start": "2020-08-03",
+      "mean_demand": 54232.57738095238,
+      "mean_temp_c": 30.22142857142857
+    }
+  }
+}

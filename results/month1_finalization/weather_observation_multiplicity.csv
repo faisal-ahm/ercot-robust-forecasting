@@ -1,0 +1,5 @@
+station,station_id,raw_observation_rows,unique_station_hours,hours_with_multiple_reports,max_reports_in_one_hour,mean_reports_per_present_hour
+dfw,USW00003927,142516,91921,37684,11,1.550418293969822
+houston,USW00012960,129944,91932,28432,8,1.4134795283470392
+austin,USW00013958,139231,91760,29456,12,1.5173387096774194
+san_antonio,USW00012921,147220,91934,41164,10,1.6013661974895033

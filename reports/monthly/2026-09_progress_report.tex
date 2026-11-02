@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{codebg}{HTML}{F5F6F7}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  pdftitle={September 2026 Research Progress Report},
+  pdfauthor={Faisal Ahmad},
+  pdfsubject={ERCOT Robust Forecasting}
+}
+\graphicspath{{../../results/month1_finalization/figures/}}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small September 2026 Progress Report}
+\fancyhead[R]{\small ERCOT Robust Forecasting}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries September 2026 Research Progress Report}\\[0.35cm]
+{\LARGE\bfseries Robust Short-Term Electricity Demand Forecasting Under Data Quality Failures}\\[0.15cm]
+{\large An ERCOT Case Study}\\[0.7cm]
+
+\begin{tabular}{rl}
+\textbf{Author:} & Faisal Ahmad \\
+\textbf{Supervisor:} & Negin Fraidouni \\
+\textbf{Department:} & Computer Science and Engineering, UTA \\
+\textbf{Reporting period:} & September 2026 \\
+\end{tabular}
+\end{center}
+
+\section*{1. Summary}
+The goal of the project is to forecast ERCOT electricity demand one hour ahead using past demand, weather, and calendar information. Later work will test how the forecasts change when input data are missing, stale, delayed, shifted, or corrupted.
+
+September focused on building the data foundation. The main work was source validation, data acquisition, preprocessing, timestamp handling, missing-data checks, exploratory analysis, and automated tests.
+
+By the end of Month 1, the base dataset contained \textbf{92,082 hourly rows and 19 columns} covering July 2015 through December 2025. The automated test suite passed \textbf{14 tests}.
+
+\section*{2. Data used}
+\subsection*{ERCOT demand}
+Demand comes from U.S. EIA Form EIA-930 for balancing authority \texttt{ERCO}, record type \texttt{D}. EIA publishes older operating data separately from the current API, so the pipeline uses the pre-2019 bulk archive together with the 2019-present API.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Item & Result \\
+\midrule
+First timestamp & 2015-07-01 06:00 UTC \\
+Last timestamp & 2025-12-31 23:00 UTC \\
+Hourly rows & 92,082 \\
+Raw EIA rows & 92,033 \\
+Duplicate UTC timestamps & 0 \\
+Missing demand values & 241 \\
+\bottomrule
+\end{tabular}
+\caption{ERCOT demand coverage after preprocessing.}
+\end{table}
+
+\subsection*{Weather}
+Weather comes from NOAA/NCEI LCDv2 for four Texas stations.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Metro & GHCN station ID \\
+\midrule
+Dallas-Fort Worth & \texttt{USW00003927} \\
+Houston & \texttt{USW00012960} \\
+Austin & \texttt{USW00013958} \\
+San Antonio & \texttt{USW00012921} \\
+\bottomrule
+\end{tabular}
+\caption{Weather stations used in the base dataset.}
+\end{table}
+
+Temperature, dew point, relative humidity, and wind speed are kept for each station. Demand and weather are joined in UTC. Central time is added afterward for calendar analysis.
+
+\section*{3. Pipeline completed}
+The September pipeline now:
+
+\begin{enumerate}
+\item downloads or reuses EIA and NOAA source files;
+\item parses timestamps and numeric fields;
+\item creates a complete hourly UTC demand grid;
+\item aggregates weather observations to hourly values;
+\item combines the four weather stations;
+\item joins demand and weather by UTC timestamp;
+\item runs coverage and missingness checks;
+\item saves the processed dataset and analysis outputs.
+\end{enumerate}
+
+A raw EIA record looks like this:
+
+\begin{lstlisting}
+{"period":"2021-11-07T05",
+ "respondent":"ERCO",
+ "type":"D",
+ "value":"34756",
+ "value-units":"megawatthours"}
+\end{lstlisting}
+
+An important preprocessing step is keeping every expected UTC hour even when the target value is missing:
+
+\begin{lstlisting}[language=Python]
+def complete_hourly_grid(df):
+    grid = pd.DataFrame({
+        "datetime_utc": pd.date_range(
+            df["datetime_utc"].min(),
+            df["datetime_utc"].max(),
+            freq="h", tz="UTC"
+        )
+    })
+    return grid.merge(df, on="datetime_utc", how="left")
+\end{lstlisting}
+
+This keeps gaps visible instead of inventing demand values.
+
+\section*{4. Data-quality checks}
+There are 241 missing ERCOT demand values in the final hourly grid.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Type & Hours & Share of grid \\
+\midrule
+Source value missing & 192 & 0.2085\% \\
+Source timestamp missing & 48 & 0.0521\% \\
+2021 DST-related gap & 1 & 0.0011\% \\
+\midrule
+Total & 241 & 0.2617\% \\
+\bottomrule
+\end{tabular}
+\caption{Missing ERCOT demand values.}
+\end{table}
+
+The missing targets form nine runs. The longest run is 48 hours. Missing target values remain \texttt{NaN} in the base dataset.
+
+Weather coverage is generally strong, but Austin has more missing observations than the other stations. Austin wind speed is missing for about 3.1\% of the model grid. A common weather-data gap of about 90 hours also appears across all four stations around late August and early September 2025.
+
+\section*{5. Initial analysis}
+\subsection*{Daily and weekly pattern}
+ERCOT demand has a strong daily cycle. Average demand is lowest in the early morning and highest in the evening. Weekday and weekend profiles are also different.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{demand_by_local_hour.png}
+\caption{Mean ERCOT demand by local hour.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{weekday_vs_weekend_profile.png}
+\caption{Average weekday and weekend demand profiles.}
+\end{figure}
+
+\subsection*{Seasonal pattern}
+August has the highest average demand in the dataset, while March has the lowest. Average yearly demand also rises over the study period.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{demand_by_month.png}
+\caption{Mean ERCOT demand by month.}
+\end{figure}
+
+\subsection*{Past demand is useful}
+Demand is highly correlated with recent demand. The one-hour lag has correlation 0.9864, the 24-hour lag 0.9555, and the 168-hour lag 0.8639. These will be useful features for the forecasting models.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{demand_autocorrelation.png}
+\caption{Demand autocorrelation at selected lag lengths.}
+\end{figure}
+
+\subsection*{Temperature relationship}
+Demand is lowest during mild weather and increases during both high heat and strong cold. This means temperature should not be treated as a simple linear predictor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{temperature_demand_binned.png}
+\caption{Demand by four-station mean temperature.}
+\end{figure}
+
+\section*{6. Extreme periods checked}
+Two important periods were inspected separately.
+
+\textbf{Winter Storm Uri, February 2021:} the case window contains 312 hours. Peak observed demand is 69,215 and the four-station mean temperature falls to -13.05~$^\circ$C.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{case_winter_storm_uri_2021.png}
+\caption{ERCOT demand and mean temperature during Winter Storm Uri.}
+\end{figure}
+
+\textbf{Summer 2023:} the June-September window contains 2,928 hours. Peak demand reaches 85,432 and mean temperature reaches 40.98~$^\circ$C. The highest-demand local day in this window is August 10, 2023.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{case_summer_2023.png}
+\caption{ERCOT demand and mean temperature during summer 2023.}
+\end{figure}
+
+\section*{7. Month-1 status}
+September work produced:
+
+\begin{itemize}
+\item a working EIA + NOAA data pipeline;
+\item a UTC-aligned 2015-2025 base dataset;
+\item documented demand and weather gaps;
+\item daily, weekly, seasonal, lag, and temperature analysis;
+\item extreme-weather case extracts;
+\item 14 passing automated tests;
+\item Dataset v1.0 frozen for the modeling phase.
+\end{itemize}
+
+Dataset v1.0 SHA-256:
+
+\begin{center}
+\small\texttt{5b46ca731e3b11c0cd797cb755c5986e3c440e73a7b701e9471e58ed4ed79d14}
+\end{center}
+
+\section*{8. October plan}
+October will move into forecasting:
+
+\begin{enumerate}
+\item create demand lag and rolling features;
+\item create calendar and weather features;
+\item set up chronological validation;
+\item build persistence and seasonal-naive baselines;
+\item train Ridge Regression, Random Forest, and HistGradientBoosting models;
+\item compare clean-data model performance before starting failure experiments.
+\end{enumerate}
+
+\section*{References}
+\begin{itemize}
+\item \href{https://www.eia.gov/opendata/}{U.S. Energy Information Administration Open Data}
+\item \href{https://www.eia.gov/electricity/gridmonitor/}{EIA Hourly Electric Grid Monitor}
+\item \href{https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data}{NOAA/NCEI Local Climatological Data}
+\item \href{https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly}{NOAA/NCEI GHCN Hourly}
+\end{itemize}
+
+\end{document}

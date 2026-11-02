@@ -1,0 +1,51 @@
+project:
+  title: "Robust Short-Term Electricity Demand Forecasting Under Data Quality Failures: An ERCOT Case Study"
+  canonical_timezone: "UTC"
+  local_timezone: "America/Chicago"
+  forecast_horizon_hours: 1
+
+period:
+  requested_start: "2015-07-01"
+  requested_end: "2025-12-31"
+  note: "Measured ERCOT coverage begins at 2015-07-01 06:00 UTC."
+
+eia:
+  respondent: "ERCO"
+  demand_type: "D"
+  api_base: "https://api.eia.gov/v2/electricity/rto/region-data/data/"
+  bulk_current: "https://www.eia.gov/opendata/bulk/EBA.zip"
+  bulk_pre2019: "https://www.eia.gov/opendata/bulk/EBA-pre2019.zip"
+  api_key_env: "EIA_API_KEY"
+  canonical_value_name: "demand_mwh"
+
+noaa:
+  product: "LCDv2"
+  canonical_time_basis: "UTC"
+  stations:
+    dfw:
+      name: "Dallas/Fort Worth International Airport"
+      legacy_wban: "03927"
+      ghcn_id: "USW00003927"
+    houston:
+      name: "Houston Intercontinental Airport"
+      legacy_wban: "12960"
+      ghcn_id: "USW00012960"
+    austin:
+      name: "Austin Camp Mabry"
+      legacy_wban: "13958"
+      ghcn_id: "USW00013958"
+    san_antonio:
+      name: "San Antonio International Airport"
+      legacy_wban: "12921"
+      ghcn_id: "USW00012921"
+  variables:
+    - HourlyDryBulbTemperature
+    - HourlyDewPointTemperature
+    - HourlyRelativeHumidity
+    - HourlyWindSpeed
+
+validation:
+  development_end: "2022-12-31T23:00:00Z"
+  locked_holdout_start: "2023-01-01T00:00:00Z"
+  locked_holdout_end: "2025-12-31T23:00:00Z"
+  rolling_validation_years: [2019, 2020, 2021, 2022]

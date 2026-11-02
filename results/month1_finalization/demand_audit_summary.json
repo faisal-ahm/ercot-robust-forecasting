@@ -1,0 +1,15 @@
+{
+  "raw_rows": 92033,
+  "grid_rows": 92082,
+  "start_utc": "2015-07-01T06:00:00+00:00",
+  "end_utc": "2025-12-31T23:00:00+00:00",
+  "missing_demand_rows": 241,
+  "missing_demand_pct": 0.26172324667144503,
+  "missing_reason_counts": {
+    "source_value_missing": 192,
+    "source_timestamp_missing": 48,
+    "documented_dst_gap": 1
+  },
+  "missing_run_count": 9,
+  "longest_missing_run_hours": 48
+}

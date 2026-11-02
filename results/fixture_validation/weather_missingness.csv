@@ -1,0 +1,17 @@
+variable,rows,missing,missing_pct,longest_missing_run,number_missing_runs
+dfw_temp_c,240,0,0.0,0,0
+dfw_dewpoint_c,240,0,0.0,0,0
+dfw_relative_humidity_pct,240,0,0.0,0,0
+dfw_wind_speed_ms,240,0,0.0,0,0
+houston_temp_c,240,0,0.0,0,0
+houston_dewpoint_c,240,0,0.0,0,0
+houston_relative_humidity_pct,240,0,0.0,0,0
+houston_wind_speed_ms,240,0,0.0,0,0
+austin_temp_c,240,4,1.6666666666666667,4,1
+austin_dewpoint_c,240,0,0.0,0,0
+austin_relative_humidity_pct,240,0,0.0,0,0
+austin_wind_speed_ms,240,0,0.0,0,0
+san_antonio_temp_c,240,0,0.0,0,0
+san_antonio_dewpoint_c,240,0,0.0,0,0
+san_antonio_relative_humidity_pct,240,0,0.0,0,0
+san_antonio_wind_speed_ms,240,0,0.0,0,0

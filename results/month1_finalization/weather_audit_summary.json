@@ -1,0 +1,70 @@
+{
+  "worst_variables": [
+    {
+      "variable": "austin_wind_speed_ms",
+      "rows": 92082,
+      "missing": 2826,
+      "missing_pct": 3.0690037140809276,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 2254
+    },
+    {
+      "variable": "austin_relative_humidity_pct",
+      "rows": 92082,
+      "missing": 1428,
+      "missing_pct": 1.5507916856714667,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 226
+    },
+    {
+      "variable": "austin_dewpoint_c",
+      "rows": 92082,
+      "missing": 1293,
+      "missing_pct": 1.4041832279924416,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 323
+    },
+    {
+      "variable": "austin_temp_c",
+      "rows": 92082,
+      "missing": 607,
+      "missing_pct": 0.6591950652679134,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 148
+    },
+    {
+      "variable": "dfw_wind_speed_ms",
+      "rows": 92082,
+      "missing": 178,
+      "missing_pct": 0.19330596642123324,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 60
+    },
+    {
+      "variable": "dfw_temp_c",
+      "rows": 92082,
+      "missing": 170,
+      "missing_pct": 0.18461805781803176,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 53
+    },
+    {
+      "variable": "dfw_dewpoint_c",
+      "rows": 92082,
+      "missing": 170,
+      "missing_pct": 0.18461805781803176,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 53
+    },
+    {
+      "variable": "dfw_relative_humidity_pct",
+      "rows": 92082,
+      "missing": 170,
+      "missing_pct": 0.18461805781803176,
+      "longest_missing_run_hours": 90,
+      "number_missing_runs": 53
+    }
+  ],
+  "significant_gap_runs_ge_6h": 145,
+  "largest_gap_hours": 90
+}

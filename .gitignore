@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local environment / IDE
+.env
+.env.*
+.vscode/
+.idea/
+
+# Raw and generated datasets
+data/raw/**
+!data/raw/eia/.gitkeep
+!data/raw/noaa/.gitkeep
+data/interim/**
+data/processed/**
+*.parquet
+
+# Temporary figures and report build files
+results/figures/*.png
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+
+# OS files
+.DS_Store
+Thumbs.db

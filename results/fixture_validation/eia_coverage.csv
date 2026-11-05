@@ -1,2 +1,2 @@
 rows,unique_timestamps,first_timestamp,last_timestamp,expected_hours_between_endpoints,missing_timestamp_hours,duplicate_timestamp_rows,missing_value_rows
-239,239,2021-03-10T00:00:00+00:00,2021-03-19T23:00:00+00:00,240,1,0,0
+240,240,2021-03-10T00:00:00+00:00,2021-03-19T23:00:00+00:00,240,0,0,1

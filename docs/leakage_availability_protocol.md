@@ -27,3 +27,15 @@ Regime A must not be described as a literal zero-latency production implementati
 
 ## Preprocessing rule
 Transformations that learn parameters (scalers, imputers, encoders with learned statistics) must be fit on the training fold only. Dataset-wide descriptive QA is permitted, but model inputs may not inherit statistics computed from the locked future holdout.
+
+## Implemented Month-2 contract
+
+Rows are indexed by target timestamp `tau`, with `origin_time = tau - 1h` and `y_true = D_tau`. Demand features use only timestamps at or before the origin. Trailing summaries are computed after a one-row shift on the continuous UTC grid; full windows are required. Gaps are never removed before shifts, and no interpolation, backward fill or target imputation occurs.
+
+The September weather table's bucket `b` contains reports during `[b, b+1h)`. A report at 12:53 is stored at 12:00, but cannot be used by a forecast issued at 12:00. Therefore the latest completed bucket at origin `t` is `t-1h`; target-indexed weather is shifted by two rows. Buckets are assumed available after closing under the retrospective benchmark. Actual receipt times and revisions are not available, so production latency remains a later sensitivity question.
+
+Known-in-advance calendar values describe the target's America/Chicago hour, weekday and month. Full fixed category lists do not learn information from future samples. Numerical scaling is fit only on training data inside an estimator pipeline. HGB uses fixed iteration counts with internal early stopping disabled. No random split is used.
+
+A common complete-case mask is computed without statistical fitting. It defines which hours can be scored across all candidate feature sets; it is not a repair strategy. Training-derived high-demand and temperature thresholds never use validation or holdout values. Later observed targets may be used as lagged history at later origins, but never to fit a model for an earlier origin. Tests perturb future demand/weather, compare prefix and full feature construction, verify training-only scaling and reject unmatched model cohorts.
+
+Selection artifacts are bound to code, configuration and software fingerprints. The specification is written before holdout execution and locks the development CSV/Parquet hashes. Later diagnostics cannot change selected parameters. The final 2023–2025 period was inspected in September EDA; its role is exclusion from Month-2 selection, not complete prior blindness.

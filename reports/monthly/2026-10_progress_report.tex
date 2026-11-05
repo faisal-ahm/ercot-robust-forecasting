@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,graphicx,float,xcolor,hyperref,parskip,fancyhdr}
+\definecolor{accent}{HTML}{1F4E79}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={October 2026 Research Progress Report},pdfauthor={Faisal Ahmad},pdfsubject={ERCOT Clean Forecasting Benchmark}}
+\graphicspath{{../../results/month2_benchmark/figures/}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small October 2026 Progress Report}
+\fancyhead[R]{\small ERCOT Robust Forecasting}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+% BEGIN GENERATED TABLES
+% Generated from Month 2 result tables. Author: Faisal Ahmad.
+\newcommand{\ReferenceModel}{HistGradientBoosting}
+\newcommand{\ReferenceSet}{B}
+\newcommand{\ReferenceMAE}{489.5}
+\newcommand{\ReferenceRMSE}{875.3}
+\newcommand{\ReferenceMAPE}{0.84}
+\newcommand{\ReferenceImprovement}{67.8}
+\newcommand{\ReferenceBias}{-197.0}
+\newcommand{\ReferenceHighMAE}{1,124.6}
+\newcommand{\ReferenceDailyPeakMAE}{590.0}
+\newcommand{\PeakDays}{480}
+\newcommand{\CleanRows}{86,574}
+\newcommand{\CleanCoverage}{94.02}
+\newcommand{\ValidationRows}{32,938}
+\newcommand{\HoldoutRows}{25,065}
+\newcommand{\HoldoutBestModel}{Ridge}
+\newcommand{\HoldoutBestMAE}{410.3}
+\newcommand{\HoldoutBestRMSE}{557.5}
+\newcommand{\HoldoutBestImprovement}{73.0}
+\newcommand{\BenchmarkTable}{Persistence & 1,466.9 & 1,518.0 & 1,886.6 & 2.81 & 0.0 \\
+Daily naive & 2,452.7 & 2,383.2 & 3,408.4 & 4.56 & -57.0 \\
+Weekly naive & 4,377.9 & 4,454.3 & 6,239.4 & 8.43 & -193.4 \\
+Ridge & 353.8 & 410.3 & 557.5 & 0.78 & 73.0 \\
+Random Forest & 356.8 & 547.6 & 848.0 & 0.98 & 63.9 \\
+HistGradientBoosting & 296.0 & 489.5 & 875.3 & 0.84 & 67.8 \\}
+\newcommand{\AnnualTable}{2023 & 8,314 & 484.1 & 985.7 & -242.6 & 1,478.2 \\
+2024 & 8,470 & 486.0 & 835.5 & -176.0 & 1,041.3 \\
+2025 & 8,281 & 498.5 & 793.4 & -172.7 & 929.6 \\}
+\newcommand{\FeatureTable}{A & 439.5 & 417.2 & 413.7 \\
+B & 367.4 & 356.4 & 295.9 \\
+C & 353.4 & 356.0 & 298.8 \\
+D & 353.7 & 361.6 & 302.4 \\
+E & 359.6 & - & 314.0 \\
+F & 353.7 & - & 297.5 \\
+G & 367.3 & - & 297.7 \\}
+\newcommand{\ConditionTable}{High demand & 4,497 & 1,124.6 & -754.4 \\
+Cold & 1,175 & 482.9 & -268.1 \\
+Hot & 1,523 & 939.8 & -750.8 \\
+Weekday & 17,923 & 518.9 & -234.3 \\
+Weekend & 7,142 & 415.7 & -103.3 \\}
+% END GENERATED TABLES
+\begin{document}
+\begin{center}
+{\Large\bfseries October 2026 Research Progress Report}\\[0.3cm]
+{\LARGE\bfseries Robust Short-Term Electricity Demand Forecasting Under Data Quality Failures}\\[0.15cm]
+{\large An ERCOT Case Study}\\[0.4cm]
+\begin{tabular}{rl}
+\textbf{Author:} & Faisal Ahmad \\
+\textbf{Supervisor:} & Professor Negin Fraidouni \\
+\textbf{Department:} & Computer Science and Engineering, UTA \\
+\textbf{Reporting period:} & October 2026 \\
+\end{tabular}
+\end{center}
+
+\section*{1. Objective and completed benchmark}
+October established the clean-data one-hour-ahead benchmark for later telemetry-failure experiments. Work covered causal features, chronological model selection, three naive baselines, Ridge Regression, Random Forest, HistGradientBoosting, feature comparisons, error analysis and reproducibility.
+
+The reference selected on 2019-2022 validation is \textbf{\ReferenceModel{}, feature set \ReferenceSet{}}. On the 2023-2025 holdout it achieves MAE \textbf{\ReferenceMAE{} MWh}, RMSE \ReferenceRMSE{} MWh and MAPE \ReferenceMAPE{}\%. Its MAE improvement over persistence is \ReferenceImprovement{}\%. \textbf{\HoldoutBestModel{} has the lowest holdout MAE: \HoldoutBestMAE{} MWh}, a \HoldoutBestImprovement{}\% improvement. This later ranking does not replace the validation-selected reference.
+
+\subsection*{Input and scoring population}
+The supplied reconstructed Dataset v1.0 remains unchanged: 92,082 hourly rows, 19 columns, July 2015 through December 2025, and 241 missing demand targets. Its verified structural invariants match September; software-dependent binary serialization explains the new supplied checksum. Historical September reports and manifests retain their original checksum.
+
+The common clean cohort contains \CleanRows{} hours (\CleanCoverage{}\% of the grid), including \ValidationRows{} validation and \HoldoutRows{} holdout hours. Targets and predictors are never imputed. Every model and feature comparison uses the same eligible timestamps. Excluded hours remain visible in the supervised table and coverage summaries; clean-hour scores do not describe performance during missing telemetry.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+& Validation & Holdout & Holdout & Holdout & Gain vs. \\
+Model & MAE & MAE & RMSE & MAPE (\%) & persist. (\%) \\
+\midrule\BenchmarkTable\bottomrule
+\end{tabular}
+\caption{Pooled scores on matched cohorts. Demand errors are in MWh. Model selection uses mean annual validation MAE, not pooled MAE.}
+\end{table}
+
+\newpage
+\section*{2. Features and information availability}
+For target timestamp $\tau$, the forecast origin is $\tau-1$ hour. The target is hour-ending demand $D_\tau$. Demand features use only history through the origin. Rolling means and population standard deviations use full 24/168-hour windows after shifting demand by one row. Missing hours are retained before any shift.
+
+September weather buckets keep the last valid report per variable within each UTC hour. A 12:53 report belongs to bucket 12:00 and is unavailable at origin 12:00. The latest completed bucket at origin $t$ is therefore $t-1$; target-indexed weather is shifted by two rows. This retrospective benchmark assumes completed observations are available; historical publication and revision latency are not measured. The frozen input is not re-aligned or rewritten.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{lXr}\toprule
+Set & Predictors & Encoded \\
+\midrule
+A & Lags 1, 2, 3, 24, 48, 168; 24/168-hour mean and standard deviation; one-hour change & 11 \\
+B & A + local target hour, weekday and month (fixed one-hot categories) & 54 \\
+C & B + four station temperatures; heating/cooling terms about 18$^\circ$C & 60 \\
+D & C + station dew point, humidity and wind & 72 \\
+E & C without the four rolling summaries & 56 \\
+F & B + four-station mean temperature and heating/cooling terms & 57 \\
+G & B + four station temperatures, without heating/cooling terms & 58 \\
+\bottomrule\end{tabularx}
+\caption{Compact feature families and focused ablations. The regional mean requires all four stations.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrr}\toprule
+Set & Ridge & Random Forest & HistGradientBoosting \\
+\midrule\FeatureTable\bottomrule\end{tabular}
+\caption{Mean annual validation MAE with each model's selected C parameters held fixed. E-G are tested for Ridge and the better C tree model; untested cells are dashes. Final selected feature sets are retuned afterward.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{feature_comparison.png}
+\caption{Controlled feature comparisons; lower MAE is better.}
+\end{figure}
+
+\newpage
+\section*{3. Validation and model selection}
+The September split design is retained. V1 trains through 2018 and validates 2019; V2 trains through 2019 and validates 2020; V3 trains through 2020 and validates 2021; V4 trains through 2021 and validates 2022. Fits use only earlier eligible targets. No random train/test splitting occurs.
+
+Ridge uses training-only standardization and six alpha values from 0.01 to 1,000. Random Forest uses 200 trees, depths 12/24 and minimum leaves 5/20. HistGradientBoosting uses 200/400 iterations, 15/31 leaves, learning rate 0.05, minimum leaf size 20 and L2=1. Random internal early stopping is disabled. Tree seeds are 42 and worker counts are bounded at four.
+
+Selection minimizes mean annual validation MAE. Within 1\%, fewer encoded features and simpler model settings are preferred; the declared cross-model preference is Ridge, HistGradientBoosting, Random Forest after feature count. This is a practical tolerance, not a statistical significance claim. The specification and development hashes are frozen before holdout fitting. The final three models train through 2022 and remain fixed through 2025. Earlier observed holdout demand may supply later one-step lags.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{validation_stability.png}
+\caption{Year-to-year validation performance. All models use the same cohort in each year.}
+\end{figure}
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Year & Hours & MAE & RMSE & Signed error & High-demand MAE \\
+\midrule\AnnualTable\bottomrule\end{tabular}
+\caption{Annual holdout performance of the validation-selected reference. Signed error is prediction minus observation.}
+\end{table}
+The holdout was inspected during September EDA. It is excluded from October model selection, not described as entirely unseen. Winter Storm Uri belongs to development validation and cannot be treated as an independent event test after selection.
+
+\newpage
+\section*{4. Error concentration and peak demand}
+Metrics include MAE, RMSE, MAPE, signed error, the 95th percentile of absolute error, and improvement over each naive baseline. MAPE is reported only for strictly positive targets. High demand is at or above the training cohort's 95th percentile; cold/hot thresholds are its 5th/95th percentiles of available mean temperature. Thresholds do not use evaluation values.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrr}\toprule
+Condition & Holdout hours & MAE & Signed error \\
+\midrule\ConditionTable\bottomrule\end{tabular}
+\caption{Reference-model diagnostic slices. Demand and temperature slices overlap.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{error_profiles.png}
+\caption{Holdout errors by local hour, season, available temperature and day type.}
+\end{figure}
+Reference high-demand MAE is \ReferenceHighMAE{} MWh. Daily peak-magnitude MAE is \ReferenceDailyPeakMAE{} MWh over \PeakDays{} complete local days. The daily metric compares maxima of rolling one-hour forecasts; it is not a day-ahead peak forecast. Incomplete days are excluded, and 23/25-hour DST days are handled explicitly. Persistence has daily peak-magnitude MAE 40.7 MWh because shifting a curve by one hour often preserves its daily maximum. This metric ignores peak timing; its small value must be read alongside persistence high-demand hourly MAE of 2,127.4 MWh.
+
+\newpage
+\section*{5. Event and residual behavior}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{event_forecasts.png}
+\caption{Observed demand, persistence, the frozen reference and Ridge in fixed winter/summer windows, Uri and the 2023 summer peak. Gaps in eligible forecasts remain gaps in the plots; observed demand retains the full grid. Uri forecasts use the pre-2021 fit, but the event contributes to development selection.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth]{residual_diagnostics.png}
+\caption{Residual distribution and elapsed-hour correlations. The histogram shows its central 99\% for readability; all errors remain in scoring. Correlations pair actual timestamps and do not bridge gaps or separate fold fits.}
+\end{figure}
+Pooled holdout signed error for the reference is \ReferenceBias{} MWh. Residual dependence and event-specific errors are reported descriptively. Aggregate gains do not guarantee uniform improvements at every hour or during every extreme event.
+
+\newpage
+\section*{6. Findings, reproducibility and next phase}
+% BEGIN FINDINGS
+HistGradientBoosting leads validation (mean annual MAE 295.9 MWh) but Ridge leads the later holdout (410.3 MWh versus 489.5 MWh). Ridge's holdout RMSE is 557.5 MWh versus 875.3 MWh for the reference. The holdout ranking is a finding, not a reason to revise the frozen selection.
+
+The reference's largest errors concentrate in summer and high demand: summer MAE is 879.2 MWh, high-demand MAE 1,124.6 MWh, and the largest hourly MAE occurs at local 19:00 (971.2 MWh). Ridge's corresponding summer/high-demand MAEs are 468.0/475.3 MWh. In the 2023 peak event, Ridge MAE is 426.2 MWh versus 2,185.9 MWh for the reference. The reference retains one-hour residual correlation 0.657; Ridge's is -0.041, while both retain daily dependence.
+
+Calendar features materially improve the controlled comparisons. Temperature reduces Ridge validation MAE from 367.4 to 353.4 MWh; extra weather variables add no consistent gain. The selected regional-temperature Ridge has 57 encoded predictors. Both trees select 54 demand/calendar predictors. Consequently, the reference does not respond directly to weather-only perturbations; later weather-failure studies need a weather-dependent comparator, with the reference acting as a control.
+
+The run completed 160 unique development fold fits, three final fits and three independent repeatability fits. Final fitting took approximately 0.13 seconds for Ridge, 4.11 seconds for HistGradientBoosting and 27.46 seconds for Random Forest on this run. Ridge therefore provides a strong accuracy/complexity comparator alongside the frozen reference. Timings describe this execution, not universal speed guarantees.
+% END FINDINGS
+
+\subsection*{Verification and technical resolutions}
+All 62 tests pass on Python 3.11 and 3.12, including the 14 September tests. Coverage includes features, availability, leakage prevention, splits, baselines, metrics, shared cohorts, frozen selection, deterministic fits and the end-to-end pipeline. The existing GitHub Actions matrix is retained. The small September integration fixture now inserts its deliberately omitted timestamp before merging, matching the full September pipeline. Additional tests exercise legacy EIA null values and the 2019 acquisition boundary without network access.
+
+The run manifest records actual execution time, relevant package versions, input and output hashes, fit/predict timings and repeatability checks. Independent final-model refits compare predictions against the saved holdout output with absolute tolerance $10^{-6}$ MWh and relative tolerance $10^{-10}$. Cache files are disposable; no source acquisition is needed to rerun October.
+
+\subsection*{Project outputs}
+Core outputs are score/diagnostic CSVs, six figures, a frozen specification, a run manifest, predictions and fitted pipelines. The report pair and cumulative September-October log complete the milestone.
+
+{\small
+\begin{verbatim}
+python scripts/run_month2.py --stage all
+pytest -q
+make reports MONTH=2026-10
+\end{verbatim}
+}
+Saved specifications reuse frozen settings. Use a separate output directory to repeat model selection.
+
+\subsection*{Next technical phase}
+Next, test missing, stale, delayed, shifted and corrupted inputs and compare recovery methods on matched hours. Retain Ridge as a strong comparator, include weather-dependent models for weather failures, and examine high-demand/extreme-temperature periods. October provides the clean comparison point.
+
+\end{document}

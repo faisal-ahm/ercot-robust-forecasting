@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ercot_robust.preprocessing.eia import load_jsonl, normalize_eia_demand, assert_unique_hourly_index
+from ercot_robust.preprocessing.eia import load_jsonl, normalize_eia_demand, assert_unique_hourly_index, complete_hourly_grid
 from ercot_robust.preprocessing.noaa import load_station_csv, aggregate_station_to_hour
 from ercot_robust.preprocessing.merge import merge_weather, merge_demand_weather
 from ercot_robust.preprocessing.time_alignment import add_central_local_time
@@ -68,12 +68,19 @@ def run() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     demand=normalize_eia_demand(load_jsonl(FIX/"eia_fixture.jsonl"))
     assert_unique_hourly_index(demand)
+    demand=complete_hourly_grid(demand)
     station_frames=[]
     for key,sid in [("dfw","USW00003927"),("houston","USW00012960"),("austin","USW00013958"),("san_antonio","USW00012921")]:
         raw=load_station_csv(FIX/f"LCD_{sid}_fixture.csv", station_key=key)
         station_frames.append(aggregate_station_to_hour(raw, station_key=key))
     weather=merge_weather(station_frames)
     merged=add_central_local_time(merge_demand_weather(demand, weather))
+    assert len(demand) == len(weather) == len(merged) == 240
+    assert demand.demand_mwh.isna().sum() == 1
+    assert merged.datetime_utc.is_unique
+    assert merged.datetime_utc.diff().iloc[1:].eq(pd.Timedelta(hours=1)).all()
+    assert merged.austin_temp_c.isna().sum() == 4
+    assert pd.isna(merged.loc[77, "demand_mwh"])
 
     pd.DataFrame([coverage_report(demand, value_col="demand_mwh")]).to_csv(OUT/"eia_coverage.csv", index=False)
     cols=[c for c in weather if c != "datetime_utc"]

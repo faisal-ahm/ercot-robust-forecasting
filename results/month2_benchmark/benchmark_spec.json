@@ -1,0 +1,155 @@
+{
+  "author": "Faisal Ahmad",
+  "availability_assumption": "Archived observations are assumed available once their completed bucket ends. Publication/revision latency is not measured by these archives.",
+  "cohort": "Complete target and union of candidate features; no imputation; identical timestamps for all comparisons.",
+  "cohort_sha256": "bc8dd02f122f9d5e6810e4c310e891a8990af4faff22e564b75257173ace8f1e",
+  "config_sha256": "0983498708c7208b9464db29df42ee4b691d8ad20ece297242d376b2de2e49cc",
+  "context_sha256": "bf5056eea8b9f98a8942d22d66fc676ff24a3c3dc12d3318c6c9a636731e0304",
+  "dataset": {
+    "columns": 19,
+    "end": "2025-12-31T23:00:00Z",
+    "missing_demand": 241,
+    "path": "data/processed/v1/modeling_base.parquet",
+    "rows": 92082,
+    "sha256": "c4fc9d0c55b7e95754786ea8e06c374cd131c6d4c9591b779a7a4b5afd10dac8",
+    "start": "2015-07-01T06:00:00Z"
+  },
+  "development_artifacts": {
+    "feature_comparison.csv": "3a654432024d947d5eedcdf03a92c15b5d6f15b66b9796eb51158b37adebf29c",
+    "predictions_validation.parquet": "c3c7594df8deb0f85ef657ab7bf66c26aba3dc0a772453bf013c50b727c6dfcd",
+    "validation_scores.csv": "6a5bfde6541fe44a349ab31e89a8f89d3b185ab876fb39686ef966bad7645ddd"
+  },
+  "eligible_hours": 86574,
+  "features": {
+    "demand_lags": [
+      1,
+      2,
+      3,
+      24,
+      48,
+      168
+    ],
+    "rolling_windows": [
+      24,
+      168
+    ],
+    "temperature_hinge_c": 18.0,
+    "weather_bucket_lag": 2
+  },
+  "forecast": "Target tau; origin tau-1h; demand through origin; completed NOAA bucket tau-2h; target calendar known in advance.",
+  "frozen_at_utc": "2026-11-03T04:30:45.015236+00:00",
+  "holdout": "2023-2025 excluded from model selection; inspected previously during September EDA. Final fit through 2022, no holdout refit; observed past holdout demand supplies later one-step lags.",
+  "models": {
+    "hist_gradient_boosting": {
+      "columns": [
+        "demand_lag_1",
+        "demand_lag_2",
+        "demand_lag_3",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_mean_24",
+        "demand_std_24",
+        "demand_mean_168",
+        "demand_std_168",
+        "demand_change_1h",
+        "target_hour",
+        "target_weekday",
+        "target_month"
+      ],
+      "encoded_features": 54,
+      "feature_set": "B",
+      "parameters": {
+        "categorical_features": null,
+        "early_stopping": false,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.05,
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20
+      },
+      "validation_macro_mae": 295.90062430288543
+    },
+    "random_forest": {
+      "columns": [
+        "demand_lag_1",
+        "demand_lag_2",
+        "demand_lag_3",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_mean_24",
+        "demand_std_24",
+        "demand_mean_168",
+        "demand_std_168",
+        "demand_change_1h",
+        "target_hour",
+        "target_weekday",
+        "target_month"
+      ],
+      "encoded_features": 54,
+      "feature_set": "B",
+      "parameters": {
+        "bootstrap": true,
+        "max_depth": 24,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 200
+      },
+      "validation_macro_mae": 356.3653325788855
+    },
+    "ridge": {
+      "columns": [
+        "demand_lag_1",
+        "demand_lag_2",
+        "demand_lag_3",
+        "demand_lag_24",
+        "demand_lag_48",
+        "demand_lag_168",
+        "demand_mean_24",
+        "demand_std_24",
+        "demand_mean_168",
+        "demand_std_168",
+        "demand_change_1h",
+        "target_hour",
+        "target_weekday",
+        "target_month",
+        "mean_temperature_c",
+        "heating_degree_c",
+        "cooling_degree_c"
+      ],
+      "encoded_features": 57,
+      "feature_set": "F",
+      "parameters": {
+        "alpha": 10.0
+      },
+      "validation_macro_mae": 353.7177104823695
+    }
+  },
+  "reference_model": "hist_gradient_boosting",
+  "science_code_sha256": "165be7636509fe2e45195e45246cfa9c6f82ef1b45826bf558cfd5e58bff0c33",
+  "seed": 42,
+  "selection": "Mean annual validation MAE; within 1% prefer fewer encoded features, then simpler parameters. Between models prefer Ridge, HGB, RF after feature count.",
+  "supervisor": "Professor Negin Fraidouni",
+  "validation": {
+    "development_end": "2022-12-31T23:00:00Z",
+    "locked_holdout_end": "2025-12-31T23:00:00Z",
+    "locked_holdout_start": "2023-01-01T00:00:00Z",
+    "rolling_validation_years": [
+      2019,
+      2020,
+      2021,
+      2022
+    ]
+  },
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "python": "3.12.14",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  }
+}

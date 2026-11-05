@@ -30,3 +30,7 @@ results/figures/*.png
 # OS files
 .DS_Store
 Thumbs.db
+
+*.egg-info/
+.cache/
+results/month2_benchmark/models/

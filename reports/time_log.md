@@ -30,3 +30,32 @@
 | 2026-09-28 | Monday | Extended EDA to weather and demand-weather relationships by comparing station temperatures, examining temperature distributions and inter-station agreement, and analyzing nonlinear demand behavior across temperature ranges. |
 | 2026-09-29 | Tuesday | Inspected representative normal summer/winter periods and important extreme-event windows, recorded suspicious source/data-quality behavior in an anomaly register, and documented which observations should be retained, flagged, or excluded from later scoring. |
 | 2026-09-30 | Wednesday | Ran the Month-1 reproducibility and documentation pass: reran automated tests and data checks, reviewed generated QA/EDA artifacts, updated methodology/decision notes, and prepared the September progress-report material and October feature-engineering handoff. |
+
+## October 2026
+
+Dates follow the approved October workload allocation: Mondays 5 hours and Tuesday-Friday 4 hours, totaling 92 scheduled hours. Actual pipeline execution timestamps are recorded in the benchmark manifest.
+
+| Date | Day | Work completed |
+|---|---|---|
+| 2026-10-01 | Thursday | Checked the existing Texas electricity-demand and weather data and confirmed the dates and rules for testing forecasts one hour ahead. |
+| 2026-10-02 | Friday | Checked which weather measurements would be available when each forecast is made and corrected a test example so missing hours stay visible. |
+| 2026-10-05 | Monday | Created model inputs from recent electricity use, including average demand and changes over the past day and week, while keeping missing readings visible. |
+| 2026-10-06 | Tuesday | Added the hour, day of the week and month so models can learn regular demand patterns, and checked daylight-saving time changes. |
+| 2026-10-07 | Wednesday | Prepared weather inputs from four stations, calculated average temperatures and hot/cold conditions, and checked that only observations available before each forecast were used. |
+| 2026-10-08 | Thursday | Built the table used to train and test the forecasting models, marked incomplete records, and ensured every model was compared on the same hours. |
+| 2026-10-09 | Friday | Set up tests that train models on earlier years and check predictions against later years, and verified that future information could not enter model inputs. |
+| 2026-10-12 | Monday | Created simple reference forecasts using demand from one hour, one day or one week earlier, and checked how prediction errors would be measured. |
+| 2026-10-13 | Tuesday | Built and tested Ridge regression, a statistical forecasting model, and compared settings using only the earlier training and testing periods. |
+| 2026-10-14 | Wednesday | Built and tested Random Forest, which combines many decision trees, and compared settings that control how detailed those trees become. |
+| 2026-10-15 | Thursday | Built and tested HistGradientBoosting, which improves predictions by correcting earlier errors, while keeping model training separate from later test data. |
+| 2026-10-16 | Friday | Compared model accuracy across the 2019-2022 testing periods and checked the consistency of prediction errors, training results and computing times. |
+| 2026-10-19 | Monday | Compared models using past demand alone, then added calendar and weather information to see which inputs improved forecasts. |
+| 2026-10-20 | Tuesday | Removed or simplified selected inputs, including past-demand summaries and station temperatures, to check whether they were helping the forecasts. |
+| 2026-10-21 | Wednesday | Selected each model’s inputs and settings using the earlier test years, then fixed those choices before evaluating the reserved 2023-2025 data. |
+| 2026-10-22 | Thursday | Trained the final models on data through 2022 and tested them on 2023-2025, comparing accuracy for each year and overall. |
+| 2026-10-23 | Friday | Investigated when forecasts were least accurate, including different hours, seasons, weekdays and weekends, very high demand, and unusually hot or cold weather. |
+| 2026-10-26 | Monday | Examined forecasts during major weather events and peak-demand periods, and checked whether prediction errors repeated over time. |
+| 2026-10-27 | Tuesday | Tested the full forecasting process for errors, checked that future information could not enter predictions, and confirmed repeatable results on Python 3.11 and 3.12. |
+| 2026-10-28 | Wednesday | Created charts and tables of forecasting results, checked the numbers across outputs, and recorded the settings needed to repeat the analysis. |
+| 2026-10-29 | Thursday | Finished the October progress report and updated the project overview and explanations of the data, forecasting methods and testing process. |
+| 2026-10-30 | Friday | Checked that the original dataset and September records were preserved, reviewed the report layout and time log, and packaged the complete project for transfer. |

@@ -1,0 +1,48 @@
+base_config: configs/month1.yaml
+dataset:
+  path: data/processed/v1/modeling_base.parquet
+  sha256: c4fc9d0c55b7e95754786ea8e06c374cd131c6d4c9591b779a7a4b5afd10dac8
+  rows: 92082
+  columns: 19
+  start: "2015-07-01T06:00:00Z"
+  end: "2025-12-31T23:00:00Z"
+  missing_demand: 241
+features:
+  demand_lags: [1, 2, 3, 24, 48, 168]
+  rolling_windows: [24, 168]
+  weather_bucket_lag: 2
+  temperature_hinge_c: 18.0
+benchmark:
+  seed: 42
+  workers: 4
+  selection_tolerance: 0.01
+  reference_features: C
+  family_sets: [A, B, C, D]
+  ablation_sets: [E, F, G]
+  high_demand_quantile: 0.95
+  temperature_quantiles: [0.05, 0.95]
+  output: results/month2_benchmark
+  processed: data/processed/month2/supervised.parquet
+models:
+  ridge:
+    fixed: {}
+    grid:
+      alpha: [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+  random_forest:
+    fixed:
+      n_estimators: 200
+      max_features: 1.0
+      bootstrap: true
+    grid:
+      max_depth: [12, 24]
+      min_samples_leaf: [5, 20]
+  hist_gradient_boosting:
+    fixed:
+      learning_rate: 0.05
+      min_samples_leaf: 20
+      l2_regularization: 1.0
+      early_stopping: false
+      categorical_features: null
+    grid:
+      max_iter: [200, 400]
+      max_leaf_nodes: [15, 31]

@@ -1,0 +1,96 @@
+{
+  "artifacts": {
+    "benchmark_spec.json": "1055457ff06e0c0c9ad9503cef6e213260be177058b81aa308e969a7c4a05318",
+    "cohort_summary.csv": "7bfc7603ca19a3379466b9203fe973cf3cd38b581bd7a7045f41074f7c17897b",
+    "feature_comparison.csv": "3a654432024d947d5eedcdf03a92c15b5d6f15b66b9796eb51158b37adebf29c",
+    "figures/error_profiles.png": "886f43c10af34afe7f115e27c07b56979e097bd6c63999323c5fb8da0b519f38",
+    "figures/event_forecasts.png": "ea359d0d33da2a74d01e6528104c0cd3d9dc9f013dad1e9fb64c2cbfda37cf3e",
+    "figures/feature_comparison.png": "866a546c2e43e13ba7e83b71a8bdc0faa3eb1d7a25a08430880fa2897ec315cd",
+    "figures/model_comparison.png": "6b7fa83102a5c92383fbe48168fece413792d056b541f0e20cd50b78090669d9",
+    "figures/residual_diagnostics.png": "18ebfdeb882a7250b9d9287d5e80d30252e66a6986a4eb5627c7e16ed59e8366",
+    "figures/validation_stability.png": "39f2d2a46bba242b31603f37b73a8f9b17c14f5ed5dd3df9c3ba92322b18cde6",
+    "holdout_scores.csv": "0d8a7be0c26734c21896b5650ac8bdca039bef069a2ee629e8bd32aa14be11a8",
+    "models/hist_gradient_boosting.joblib": "c1e26db58c2e2279291ffb593c2e81b3e74c23861a65ddcc8609294d65b68902",
+    "models/random_forest.joblib": "a18d07604379d3478682a5b792f43511ac2eb933ffea4d4d7b730e885d701b17",
+    "models/ridge.joblib": "9953ee0f1187910d9a5c6b78f7c1b6e6bf804e8da86a69dc317c24940d2528a5",
+    "predictions_holdout.parquet": "537aa2c0505f5db71ff14ee40b63a82d42f74e9752f0c8ed9de36c2dc781876b",
+    "predictions_validation.parquet": "c3c7594df8deb0f85ef657ab7bf66c26aba3dc0a772453bf013c50b727c6dfcd",
+    "residual_diagnostics.csv": "93d81b3199732da8a3019e4e7b0ef108e80b3084d7cf56ce8342aff34792d8a9",
+    "slice_metrics.csv": "c84e673ee390d2f6fcea08aa7c5882c2e75d5ad915082119dc47dfe27f0c722c",
+    "validation_scores.csv": "6a5bfde6541fe44a349ab31e89a8f89d3b185ab876fb39686ef966bad7645ddd"
+  },
+  "author": "Faisal Ahmad",
+  "completed_at_utc": "2026-11-03T04:34:08.948267+00:00",
+  "config_sha256": "0983498708c7208b9464db29df42ee4b691d8ad20ece297242d376b2de2e49cc",
+  "deterministic_verification": {
+    "atol": 1e-06,
+    "models": {
+      "hist_gradient_boosting": {
+        "max_absolute_difference": 0.0,
+        "n": 25065
+      },
+      "random_forest": {
+        "max_absolute_difference": 2.1827872842550278e-11,
+        "n": 25065
+      },
+      "ridge": {
+        "max_absolute_difference": 0.0,
+        "n": 25065
+      }
+    },
+    "rtol": 1e-10,
+    "status": "passed"
+  },
+  "development_fold_fits": 160,
+  "eligible_hours": 86574,
+  "final_fit_costs": {
+    "hist_gradient_boosting": {
+      "encoded_features": 54,
+      "fit_seconds": 4.1079611770001065,
+      "predict_seconds": 0.18166039300012926,
+      "train_mae": 221.177288151093,
+      "train_n": 61509
+    },
+    "random_forest": {
+      "encoded_features": 54,
+      "fit_seconds": 27.459965968999995,
+      "predict_seconds": 0.1609237379998376,
+      "train_mae": 180.52861559218243,
+      "train_n": 61509
+    },
+    "ridge": {
+      "encoded_features": 57,
+      "fit_seconds": 0.13086296300002687,
+      "predict_seconds": 0.011771380999789471,
+      "train_mae": 349.4581086154084,
+      "train_n": 61509
+    }
+  },
+  "input_sha256": "c4fc9d0c55b7e95754786ea8e06c374cd131c6d4c9591b779a7a4b5afd10dac8",
+  "input_unchanged": true,
+  "reference_model": "hist_gradient_boosting",
+  "report_artifacts": {
+    "reports/monthly/2026-10_progress_report.pdf": "c477422b0e5efde01f2ea2e1e6aa85d2e90cb6b50fe49f5d221b48f918b8f317",
+    "reports/monthly/2026-10_progress_report.tex": "847443c9c1d03bc32282de555faa9737b230848e9e240c8c9c30cb4799ac63ce"
+  },
+  "science_code_sha256": "165be7636509fe2e45195e45246cfa9c6f82ef1b45826bf558cfd5e58bff0c33",
+  "seed": 42,
+  "validation_checks": {
+    "python_3.11": "62 passed",
+    "python_3.12": "62 passed",
+    "report_pages": 6,
+    "score_reconciliation": "passed for all six models, all validation/holdout years and pooled scores",
+    "september_integration_fixture": "passed; complete 240-hour grid, one missing target"
+  },
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "python": "3.12.14",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "workers": 4
+}

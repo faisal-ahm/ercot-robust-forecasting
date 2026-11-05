@@ -60,3 +60,34 @@ def test_complete_hourly_grid_inserts_gap_without_imputing_target():
     assert len(out) == 3
     assert out.loc[1, "datetime_utc"] == pd.Timestamp("2021-11-07T06:00:00Z")
     assert pd.isna(out.loc[1, "demand_mwh"])
+
+
+def test_pre2019_bulk_preserves_nulls_and_orders_hours(tmp_path):
+    import json
+    import zipfile
+    from ercot_robust.acquisition.eia import iter_pre2019_records
+    path = tmp_path / 'EBA-pre2019.zip'
+    series = {'series_id': 'EBA.ERCO-ALL.D.H', 'units': 'megawatthours', 'data': [['20181231T23Z', 10], ['20181231T22Z', None], ['20181231T21Z', 8]]}
+    with zipfile.ZipFile(path, 'w') as archive:
+        archive.writestr('EBA.txt', json.dumps(series) + '\n')
+    rows = list(iter_pre2019_records(path, '2018-12-31T21', '2018-12-31T23'))
+    assert [r['period'] for r in rows] == ['2018-12-31T21', '2018-12-31T22', '2018-12-31T23']
+    assert [r['value'] for r in rows] == [8, None, 10]
+
+
+def test_acquisition_2019_boundary_without_network(tmp_path, monkeypatch):
+    import json
+    from ercot_robust.acquisition import eia
+    (tmp_path / 'EBA-pre2019.zip').write_bytes(b'fixture')
+    calls = []
+    def legacy(path, start, end):
+        calls.append(('bulk', start, end))
+        return [{'period': '2018-12-31T23', 'value': 10}]
+    def recent(start, end, **kwargs):
+        calls.append(('api', start, end))
+        return [{'period': '2019-01-01T00', 'value': 11}]
+    monkeypatch.setattr(eia, 'iter_pre2019_records', legacy)
+    monkeypatch.setattr(eia, 'iter_records', recent)
+    path = eia.download_api('2018-12-31T23', '2019-01-01T00', tmp_path / 'demand.jsonl')
+    assert calls == [('bulk', '2018-12-31T23', '2018-12-31T23'), ('api', '2019-01-01T00', '2019-01-01T00')]
+    assert [json.loads(line)['value'] for line in path.read_text().splitlines()] == [10, 11]

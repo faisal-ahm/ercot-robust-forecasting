@@ -1,143 +1,99 @@
-# ERCOT Robust Forecasting
-
-**Robust Short-Term Electricity Demand Forecasting Under Data Quality Failures: An ERCOT Case Study**
+# Robust Short-Term Electricity Demand Forecasting Under Data Quality Failures: An ERCOT Case Study
 
 **Author:** Faisal Ahmad  
-**Supervisor:** Negin Fraidouni  
-**Department:** Computer Science and Engineering, The University of Texas at Arlington
+**Supervisor:** Professor Negin Fraidouni  
+**Department:** Computer Science and Engineering, University of Texas at Arlington
 
-This project studies one-hour-ahead ERCOT electricity-demand forecasting using EIA demand data and NOAA weather data. The first phase builds a clean, reproducible dataset and forecasting baseline. Later phases test how forecasts behave when input data are missing, stale, delayed, shifted, or corrupted.
+One-hour-ahead ERCOT demand forecasting from EIA demand and NOAA weather for DFW, Houston, Austin and San Antonio. The clean benchmark provides the comparison point for later missing, stale, delayed, shifted and corrupted telemetry experiments.
 
-## Project status
+## Status and progress
 
-| Month | Status | Main work |
+| Month | Status | Main outputs |
 |---|---|---|
-| September 2026 | Complete | Data acquisition, preprocessing, UTC alignment, data-quality checks, EDA, tests, Dataset v1.0 |
-| October 2026 | Next phase | Feature engineering, chronological validation, baseline forecasts, Ridge, Random Forest, HistGradientBoosting |
+| September 2026 | Complete | Acquisition, UTC alignment, quality audits, EDA, tests and frozen Dataset v1.0 |
+| October 2026 | Complete | Causal features, chronological validation, six forecasting methods, feature comparisons, holdout/error analysis and reproducibility |
 | November 2026 | Planned | Telemetry-failure experiments and recovery methods |
-| December 2026 | Planned | Robustness comparison, final analysis, documentation |
+| December 2026 | Planned | Robustness comparison and final analysis |
 
-### September result
+September input: 92,082 hourly rows and 19 columns, 2015-07-01 06:00 UTC through 2025-12-31 23:00 UTC, with 241 missing targets. October preserves the supplied reconstructed v1 file unchanged. Its checksum is in `configs/month2.yaml`; September's historical manifests retain the original serialization hash.
 
-- Dataset coverage: **2015-07-01 06:00 UTC to 2025-12-31 23:00 UTC**
-- Rows: **92,082**
-- Columns: **19**
-- Missing ERCOT demand targets: **241 (0.2617%)**
-- Automated tests: **14 passed**
-- Dataset v1.0 SHA-256: `5b46ca731e3b11c0cd797cb755c5986e3c440e73a7b701e9471e58ed4ed79d14`
+October evaluates persistence, daily/weekly seasonal naive, Ridge, Random Forest and HistGradientBoosting on a shared complete-case cohort of 86,574 hours. Selection uses expanding 2019–2022 validation; final models train through 2022 and score 2023–2025 without refitting. The holdout was previously inspected in September EDA and is excluded from model selection. Demand through the origin and the latest completed NOAA hourly bucket are used under the documented retrospective availability assumption.
 
-The September report is in [`reports/monthly/`](reports/monthly/).
-
-## Data
-
-### ERCOT demand
-
-Source: U.S. EIA Form EIA-930 / Hourly Electric Grid Monitor.
-
-- balancing authority: `ERCO`
-- record type: `D`
-- historical data: pre-2019 EIA bulk archive + 2019-present EIA API
-- target column: `demand_mwh`
-
-### Weather
-
-Source: NOAA/NCEI Local Climatological Data Version 2 (LCDv2).
-
-| Metro | Station ID |
-|---|---|
-| Dallas-Fort Worth | `USW00003927` |
-| Houston | `USW00012960` |
-| Austin | `USW00013958` |
-| San Antonio | `USW00012921` |
-
-Temperature, dew point, relative humidity, and wind speed are retained for each station. All source joins use UTC.
+<!-- BEGIN BENCHMARK RESULT -->
+On 25,065 matched holdout hours, **Ridge has the lowest MAE: 410.3 MWh**, RMSE 557.5 MWh and a 73.0% MAE improvement over persistence. **HistGradientBoosting remains the validation-selected reference** (holdout MAE 489.5 MWh; 67.8% improvement). Its selected demand/calendar feature set does not use weather; weather-failure studies will need a weather-dependent comparator.
+<!-- END BENCHMARK RESULT -->
 
 ## Repository structure
 
 ```text
 ercot-robust-forecasting/
-├── .github/workflows/       # automated tests
-├── configs/                 # project configuration
-├── data/
-│   ├── raw/                 # downloaded source files; gitignored
-│   ├── processed/           # generated datasets; gitignored
-│   └── test_fixtures/       # small deterministic test inputs
-├── docs/                    # research design, source notes, data definitions
+├── .github/workflows/       # Python 3.11/3.12 tests
+├── configs/                 # September data and October benchmark settings
+├── data/                    # raw, interim, frozen/generated data; test fixtures
+├── docs/                    # methodology, availability, sources, data definitions
 ├── reports/
-│   ├── monthly/             # monthly progress reports (.tex and .pdf)
-│   └── time_log.md          # project work log, grouped by month
+│   ├── monthly/             # YYYY-MM_progress_report.tex and .pdf
+│   └── time_log.md          # cumulative monthly work log
 ├── results/
-│   ├── fixture_validation/  # deterministic pipeline-test outputs
-│   └── month1_finalization/ # September QA/EDA outputs and figures
-├── scripts/                 # pipeline, finalization, dataset promotion, reports
-├── src/ercot_robust/        # project Python package
-├── tests/                   # automated tests
+│   ├── fixture_validation/  # deterministic integration fixture
+│   ├── month1_finalization/ # September QA/EDA
+│   └── month2_benchmark/    # October scores, specification, figures and artifacts
+├── scripts/                 # data pipelines, benchmark runner, report build
+├── src/ercot_robust/         # acquisition, preprocessing, quality, features,
+│                            # modeling, analysis and utilities
+├── tests/
 ├── CITATION.cff
 ├── Makefile
-├── pyproject.toml
-└── README.md
+└── pyproject.toml
 ```
 
-## Setup
+## Setup and tests
 
-Python 3.11+ is expected.
+Use Python 3.11 or 3.12.
 
 ```bash
 python -m venv .venv
-```
-
-Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-```
-
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-pip install -e ".[dev]"
-```
-
-Run tests:
-
-```bash
+# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
 pytest -q
+python scripts/validate_pipeline_fixture.py
 ```
 
-Expected result:
+All 62 tests pass on Python 3.11 and 3.12, including the 14 original September tests and an end-to-end Month-2 synthetic smoke test. Synthetic data are used only for software verification.
 
-```text
-14 passed
-```
+## Run the October benchmark
 
-## Rebuild September data
-
-Set an EIA API key, then run:
-
-```powershell
-$env:EIA_API_KEY="YOUR_KEY"
-python scripts\run_month1.py --acquire
-python scripts\finalize_month1.py
-python scripts\promote_dataset_v1.py
-```
-
-If the raw files are already present:
-
-```powershell
-python scripts\run_month1.py
-python scripts\finalize_month1.py
-```
-
-## Build reports
-
-With a LaTeX installation available:
+The supplied `data/processed/v1/modeling_base.parquet` is required. No API key or data acquisition is needed.
 
 ```bash
-make reports
+python scripts/run_month2.py --stage all
 ```
 
-## Next phase
+With the delivered `benchmark_spec.json`, this reuses the frozen selection, refits the three final models, regenerates scores/figures/report tables and independently verifies repeatability. To repeat model selection in a separate output directory:
 
-October work builds leakage-safe demand, weather, and calendar features; sets up chronological validation; and compares simple forecasting baselines with Ridge Regression, Random Forest, and HistGradientBoosting before robustness experiments begin.
+```bash
+python scripts/run_month2.py --stage all --output results/month2_reproduction
+```
+
+Available stages: `prepare`, `validate`, `freeze`, `holdout`, `analyze`, `verify`, `all`. A new selection performs up to 172 development fold fits; Random Forest accounts for most runtime. The seed is 42 and parallelism is limited to four workers. Relevant package versions and actual execution timestamps are recorded in the run manifest.
+
+Build only the October PDF with LaTeX installed:
+
+```bash
+make reports MONTH=2026-10
+# Or: bash scripts/build_reports.sh 2026-10
+```
+
+September acquisition/preprocessing remains available through `scripts/run_month1.py`, `scripts/finalize_month1.py` and `scripts/promote_dataset_v1.py`. It is not part of an October rerun.
+
+## Important outputs
+
+- `results/month2_benchmark/`: cohort, validation/holdout, feature, slice and residual CSVs; `benchmark_spec.json`; `run_manifest.json`; six figures.
+- Detailed prediction Parquets and fitted pipelines in the same result directory; generated and Git-ignored.
+- `reports/monthly/2026-10_progress_report.tex` and `.pdf`, alongside the preserved September report pair.
+- `reports/time_log.md`: September and October sections.
+- `docs/research_protocol.md`: feature sets, selection rules, metrics, source-control policy and reproduction details.
+- `docs/leakage_availability_protocol.md` and `docs/time_alignment_spec.md`: forecast-origin and completed-weather-bucket rules.
+
+Source-control code/configuration, tests, compact result tables, figures, specification/manifest, report pair and documentation. Keep raw/processed data, prediction files, fitted models, caches and report-build intermediates out of Git. The transfer ZIP includes the complete working tree and generated research artifacts.

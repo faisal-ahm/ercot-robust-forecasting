@@ -1,0 +1,76 @@
+{
+  "blas_threads": 1,
+  "created_at": "2026-12-04T07:22:46.075321+00:00",
+  "logical_cpu_count": 9,
+  "logical_evaluations": 5434,
+  "output_bytes": 431081740,
+  "phases": {
+    "holdout": {
+      "cohort_n": 25065,
+      "cohort_sha256": "0389ce7b428b05bf47a8ffb4edb648ba7fd460c4fe423fbbadf3c569f3a3339b",
+      "completed_at": "2026-12-04T07:17:30.497050+00:00",
+      "evaluations": 4381,
+      "high_demand_threshold": 63989.2,
+      "phase": "holdout",
+      "realizations": 475,
+      "specification_sha256": "bca11c99e859e8ff81efe23d172ec10c7ebbc14004e9d4b592f5d0542e1aa006",
+      "started_at": "2026-12-04T07:03:40.328471+00:00",
+      "status": "complete",
+      "wall_seconds": 830.168577957
+    },
+    "pilot": {
+      "cohort_n": 8207,
+      "cohort_sha256": "13423d6419a189fb6825f83529bf41490cb394b9e4d58e06ecc4dc4cffaa9c0a",
+      "completed_at": "2026-12-04T07:01:41.026180+00:00",
+      "evaluations": 140,
+      "high_demand_threshold": 62656.0,
+      "phase": "pilot",
+      "realizations": 8,
+      "specification_sha256": "fa023757c03620488905373b595d31062e46473c87982d385bfe1b04d7426c47",
+      "started_at": "2026-12-04T07:01:30.772234+00:00",
+      "status": "complete",
+      "wall_seconds": 10.253947415000084
+    },
+    "replay": {
+      "cohort_n": 25065,
+      "cohort_sha256": "0389ce7b428b05bf47a8ffb4edb648ba7fd460c4fe423fbbadf3c569f3a3339b",
+      "completed_at": "2026-12-04T07:21:53.905501+00:00",
+      "evaluations": 913,
+      "high_demand_threshold": 63989.2,
+      "phase": "replay",
+      "realizations": 95,
+      "specification_sha256": "bca11c99e859e8ff81efe23d172ec10c7ebbc14004e9d4b592f5d0542e1aa006",
+      "started_at": "2026-12-04T07:18:55.754773+00:00",
+      "status": "complete",
+      "wall_seconds": 178.15073172100006
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "preservation": {
+    "changed": [],
+    "extensions": [
+      "README.md",
+      "Makefile",
+      ".gitignore",
+      "docs/research_protocol.md"
+    ],
+    "missing": [],
+    "protected_files": 198,
+    "status": "passed"
+  },
+  "versions": {
+    "PyYAML": "6.0.3",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.8",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "pytest": "9.2.0",
+    "python": "3.12.16",
+    "requests": "2.34.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "workers": 4
+}

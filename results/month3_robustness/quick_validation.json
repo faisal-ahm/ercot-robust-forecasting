@@ -1,0 +1,41 @@
+{
+  "completed_at": "2026-12-04T16:16:13.413183+00:00",
+  "phases": {
+    "holdout": {
+      "comparison_rows_rebuilt": 0,
+      "evaluations": 4381,
+      "metric_rows_rebuilt": 0,
+      "realizations": 475
+    },
+    "pilot": {
+      "comparison_rows_rebuilt": 0,
+      "evaluations": 140,
+      "metric_rows_rebuilt": 0,
+      "realizations": 8
+    },
+    "replay": {
+      "comparison_rows_rebuilt": 0,
+      "evaluations": 913,
+      "metric_rows_rebuilt": 0,
+      "realizations": 95
+    }
+  },
+  "preservation": {
+    "changed": [],
+    "extensions": [
+      "README.md",
+      "Makefile",
+      ".gitignore",
+      "docs/research_protocol.md",
+      "reports/time_log.md"
+    ],
+    "missing": [],
+    "protected_files": 198,
+    "status": "passed"
+  },
+  "quick": true,
+  "seconds": 60.00898099999904,
+  "status": "passed",
+  "total_evaluations": 5434,
+  "weather_negative_controls": 770
+}

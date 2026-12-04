@@ -59,3 +59,31 @@ Dates follow the approved October workload allocation: Mondays 5 hours and Tuesd
 | 2026-10-28 | Wednesday | Created charts and tables of forecasting results, checked the numbers across outputs, and recorded the settings needed to repeat the analysis. |
 | 2026-10-29 | Thursday | Finished the October progress report and updated the project overview and explanations of the data, forecasting methods and testing process. |
 | 2026-10-30 | Friday | Checked that the original dataset and September records were preserved, reviewed the report layout and time log, and packaged the complete project for transfer. |
+
+## November 2026
+
+**Draft entries for date and hour confirmation.** These descriptions summarize the completed implementation and are arranged using the approved November schedule: Mondays 5 hours and Tuesday-Friday 4 hours, totaling 89 planned hours. The assigned dates and hours still need researcher confirmation.
+
+| Date | Day | Work description (for review) |
+|---|---|---|
+| 2026-11-02 | Monday | Checked October's saved dataset, forecasting models and results, and ran the existing tests to confirm that November's work started from the same baseline. |
+| 2026-11-03 | Tuesday | Kept the true demand values separate from the readings used by the models, fixed the hours used for comparisons, and trained an extra model using temperatures from all four weather stations. |
+| 2026-11-04 | Wednesday | Set up the missing-reading, outage and incorrect-value test cases, made the random choices repeatable, and checked where outages could start in every test month. |
+| 2026-11-05 | Thursday | Wrote code to remove or change demand and weather readings, record exactly which values were affected, and keep the original dataset unchanged. |
+| 2026-11-06 | Friday | Connected the damaged readings to the forecasting models, checked that inputs used only information available before each forecast, and set up accuracy and missing-forecast measurements. |
+| 2026-11-09 | Monday | Built tests that remove increasing shares of station temperature readings. Kept existing missing readings separate and checked the number removed for each station and year. |
+| 2026-11-10 | Tuesday | Simulated outages at individual weather stations for different lengths of time, and checked that models which do not use weather kept producing the same forecasts. |
+| 2026-11-11 | Wednesday | Set up tests for two, three or all four weather stations losing readings together, covering every station combination and checking which forecast hours were affected. |
+| 2026-11-12 | Thursday | Created gaps in past demand readings and tracked how they affected inputs based on earlier hours, daily and weekly patterns, and rolling averages after new readings resumed. |
+| 2026-11-13 | Friday | Added sudden demand spikes, demand readings that stayed too high or too low, and temperature readings shifted by a fixed amount. Used matching hours for upward and downward errors. |
+| 2026-11-16 | Monday | Built methods to replace missing demand using recent readings and the same hour on earlier days or weeks. Checked that future values and previously repaired readings were never used as references. |
+| 2026-11-17 | Tuesday | Built weather-recovery methods using recent readings, averages from available stations, and temperature differences between stations. Checked that repaired values could not be reused to repair another station. |
+| 2026-11-18 | Wednesday | Built rules to flag unusual demand changes and station temperatures, set their cutoffs using earlier years only, and checked how often they raised false alarms on unchanged data. |
+| 2026-11-19 | Thursday | Compared normal, damaged and repaired forecasts on matching hours. Counted missing forecasts and checked the accuracy of predictions that became available again after recovery. |
+| 2026-11-20 | Friday | Ran a 140-evaluation trial, checked the output files and computing time, and fixed the experiment settings before running the full study on the reserved 2023-2025 data. |
+| 2026-11-23 | Monday | Ran the missing-temperature, station-outage and missing-demand experiments across five repeat runs, saving the changed readings, predictions and repair records for each case. |
+| 2026-11-24 | Tuesday | Ran the demand-spike and persistent demand or temperature error experiments. Also applied the correction rules to unchanged data to measure the effect of false alarms on forecast accuracy. |
+| 2026-11-25 | Wednesday | Compared accuracy and the share of available forecasts across failure sizes and durations, checked differences across the five repeat runs, and identified where recovery helped or made forecasts worse. |
+| 2026-11-26 | Thursday | Created charts and tables showing how missing weather, station outages, demand gaps and incorrect readings affected forecasts, and drafted the November report's findings and explanations. |
+| 2026-11-27 | Friday | Finished the November report in LaTeX, compiled the PDF, checked every page for layout problems, and checked the reported numbers against the saved predictions and result tables. |
+| 2026-11-30 | Monday | Ran all 100 automated tests, repeated 913 forecast evaluations to check repeatability, and confirmed that older project files were preserved. Prepared Windows instructions and checked the complete project archive and saved predictions. |

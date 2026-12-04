@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-12-04T07:23:43.183001+00:00",
+  "figure_layout_reviewed_at": "2026-12-04T13:40:18.162848+00:00",
+  "figures": {
+    "demand_propagation.pdf": "e9573880f1cb20454f360e8a82ce5a55dd063cba07068c2812e789ab2bccdcf0",
+    "demand_propagation.png": "12cfd17d56bc97d604587d439d996ae406cad353c3101a6914bc75093a5b18a3",
+    "detector_controls.pdf": "53772a8806d999749e055f91f487aaa5c39d5ec47336213eeb42de50efd5b427",
+    "detector_controls.png": "c7fc273730da4cb50197676a4c8c53aa4a680df9f36b4a1ada6aa5cc54d20049",
+    "numerical_corruption.pdf": "1a71c28fcbeb258b8c5e5e844427af5717ebc4ad25b38a6dd5d9072c5a6a1c6a",
+    "numerical_corruption.png": "5b3dbab20be8d0b404a093dca5d90c949fde56e563dfab6efecba291fe430fdb",
+    "outage_duration.pdf": "cdd8e11e30a2d72dcc5e27cef8c2dd5d2ce34017e0c60bebdc64ec2c5fac44ad",
+    "outage_duration.png": "ec4a4e04ac976a8b3bdb62c540ecfb216c779178bd61cb4cdfd4af8acf5e4012",
+    "station_outages.pdf": "e9f587bd7438c46b892593881be23c4a744f812931443272333e9e1b2f4fa9c1",
+    "station_outages.png": "d384c637b089faf45b272645d844f354fc3086cfd78a75982baab6a82ebf9506",
+    "traces_demand.pdf": "747fbc5b26aae9cf421bb9b719c89befd68306676d0564646dd0a61593c914a7",
+    "traces_demand.png": "a3c6be08aa84a23cbbe7bea4b51f029cd35c6200ee250688b99bed95fc877873",
+    "traces_weather.pdf": "ad1f945af6bf42a4bab1ee36a387cff176b042c732d804ac85104e810472c09f",
+    "traces_weather.png": "82ccaec359e823fa8ac985b20c66d3131d19114a7480cfd27b333927dc4d675a",
+    "weather_missingness.pdf": "bc7890405c166b8259903100587e396c534c14db5fd5b9d8d41390362695554b",
+    "weather_missingness.png": "7a5beddff605ff2a9e2e9c16bf540b533e2198a8030abff7a97596ea307f450d"
+  },
+  "source_sha256": {
+    "comparisons.parquet": "b43d74acada84061fbd4f4268a4533f4e850383489cf59a33ed8577ecae2823b",
+    "detection.parquet": "0cf0583cc69ccdc039564fabf77ec7cd46049ff51352787adfe9b1095522b30b",
+    "metrics.parquet": "756b80f38101aa7d4fc516b3f185271b98c8a3d28cea6a5b4ba1ba027f6ac36c"
+  },
+  "summary": "Mean, sample SD (ddof=1), median, min/max and undefined counts across five paired seeds. Raw five-seed values remain in metrics/comparisons. Shading is one descriptive SD, not a confidence interval.",
+  "trace_rule": "Seed 101; first January, April, July, October event; selected without forecast errors."
+}

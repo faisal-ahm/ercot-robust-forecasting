@@ -1,0 +1,8 @@
+{
+  "atol": 1e-06,
+  "completed_at": "2026-12-04T07:22:04.291805+00:00",
+  "evaluations": 913,
+  "max_abs_difference": 2.9103830456733704e-11,
+  "rtol": 1e-10,
+  "status": "passed"
+}

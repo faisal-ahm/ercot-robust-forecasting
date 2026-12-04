@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,graphicx,float,xcolor,hyperref,parskip,fancyhdr,amsmath}
+\usepackage[font=small,skip=5pt]{caption}
+\setlength{\intextsep}{7pt}
+\definecolor{accent}{HTML}{1F4E79}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={November 2026 Research Progress Report},pdfauthor={Faisal Ahmad},pdfsubject={Controlled Observation Failures and Causal Recovery}}
+\graphicspath{{../../results/month3_robustness/figures/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small November 2026 Progress Report}
+\fancyhead[R]{\small ERCOT Robust Forecasting}
+\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\setlength{\tabcolsep}{5pt}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth]{#1}\caption{#3}\end{figure}}
+\begin{document}
+\begin{center}
+{\Large\bfseries November 2026 Research Progress Report}\\[0.25cm]
+{\LARGE\bfseries Robust Short-Term Electricity Demand Forecasting Under Data Quality Failures}\\[0.15cm]
+{\large An ERCOT Case Study}\\[0.3cm]
+\begin{tabular}{rl}
+\textbf{Author:} & Faisal Ahmad \\
+\textbf{Supervisor:} & Professor Negin Fraidouni \\
+\textbf{Department:} & Computer Science and Engineering, UTA \\
+\textbf{Reporting allocation:} & November 2026 \\
+\textbf{Experiment execution:} & December 4, 2026 \\
+\end{tabular}
+\end{center}
+\section*{1. Research question and completed scope}
+October established accurate one-hour-ahead forecasts when required observations were available. November asks what happens when those inputs are missing or wrong, and whether simple repairs restore useful forecasts. Clean accuracy alone cannot answer this: a model can continue predicting from damaged inputs but make large errors, or withhold forecasts and appear accurate on the easier hours that remain.
+
+The completed study contains \textbf{475 failure realizations across five seeds}, 4,335 primary model-policy evaluations, 46 clean controls, and 770 weather input-invariance checks. A separate 140-evaluation engineering pilot and 913-evaluation replay bring the computational total to \textbf{5,434 logical evaluations}. Forecast error and forecast availability are reported together on fixed timestamps.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrr}\toprule Model & Clean holdout MAE & Clean holdout RMSE \\
+\midrule
+HGB-B & 489.5 & 875.3 \\
+RF-B & 547.6 & 848.0 \\
+Ridge-F & 410.3 & 557.5 \\
+Persistence & 1,518.0 & 1,886.6 \\
+Daily naive & 2,383.2 & 3,408.4 \\
+Weekly naive & 4,454.3 & 6,239.4 \\
+HGB-C & 535.4 & 939.4 \\
+\bottomrule\end{tabular}
+\caption{Original 25,065-target 2023-2025 cohort; errors in MWh. HGB-B is the official October reference. HGB-C is a supplementary November fit with previously evaluated hyperparameters.}
+\end{table}
+The new HGB-C comparator has higher clean holdout error than HGB-B. Adding weather does not automatically improve the forecast. The weather-dependent Ridge-F and HGB-C nevertheless provide a controlled way to measure weather-failure sensitivity, while HGB-B and RF-B provide weather-independent negative controls.
+
+\textbf{Main findings:} for 24-hour demand gaps, daily-lag recovery reduced HGB-B affected MAE from 2,349.9 to 760.2 MWh while retaining full coverage. Ridge-F regained all affected forecasts with this policy, but their mean error still exceeded the clean reference by 263.0 MWh. Applying the demand detector to clean data increased HGB-B MAE by 42.5 MWh and Ridge-F MAE by 47.1 MWh. The following pages quantify favorable and unfavorable outcomes. The approved 89-hour November allocation remains subject to researcher verification; automated execution is not an attestation of historical human work.
+
+\newpage
+\section*{2. Controlled failures and fair comparison populations}
+Dataset v1.0 is unchanged: 92,082 hourly UTC rows, 19 columns, no duplicate timestamps and 241 missing demand observations. Every experiment starts from a fresh derived observation copy. Evaluation truth is kept separately, so a corrupted demand measurement can never become the answer against which its forecast is judged.
+
+The final population remains October's \textbf{25,065 eligible targets}: 8,314 in 2023, 8,470 in 2024 and 8,281 in 2025. A target does not disappear from the denominator because corruption makes its forecast unavailable. The pilot uses a separately fingerprinted 8,207-target 2022 cohort. Because the final models were trained through 2022, pilot results are engineering evidence, not out-of-time validation.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{Xrrr}\toprule Failure family & Configs. & Realizations & Evaluations \\
+\midrule
+Random temperature deletion & 5 & 25 & 225 \\
+Single-station outage & 20 & 100 & 900 \\
+Multi-station outage & 22 & 110 & 990 \\
+Demand telemetry gap & 6 & 30 & 900 \\
+Demand spike & 4 & 20 & 240 \\
+Demand sustained bias & 8 & 40 & 480 \\
+Temperature sustained bias & 30 & 150 & 600 \\
+\midrule Total primary grid & 95 & 475 & 4,335 \\
+\bottomrule\end{tabularx}
+\caption{Seeds 101, 202, 303, 404 and 505. Clean controls, pilot, replay and negative checks are additional to this primary grid.}
+\end{table}
+Random temperature deletion removes exactly $\lfloor pN\rfloor$ observed cells per station and UTC year, with $p$ from 5\% to 40\%. A shared random ranking makes the severity levels nested. Single-station outages last 1, 3, 6, 12 or 24 hours; all pairs, triples and the four-station group are tested at 6 and 24 hours. Station outages remove temperature, dew point, humidity and wind, although November's weather predictors use temperature.
+
+Demand gaps last 1, 2, 3, 6, 12 or 24 hours. Demand spikes alter 1\% of observed source hours at magnitudes of 1\%, 5\%, 10\% or 20\%, with nearly balanced signs. Sustained demand bias applies each signed magnitude for 24 hours. Temperature bias applies $\pm1$, $\pm3$ or $\pm5\,^{\circ}$C to each individual station or all four for 24 hours.
+
+Block events share one onset per month, chosen using source availability alone. Every candidate has 24 complete demand/temperature source hours and room for a 168-hour propagation tail inside the month. All 48 pilot/final months have valid candidates. Nine one-hour weather windows fall outside the pre-existing eligible target cohort; their events are retained, never resampled to obtain favorable scores. Every maximum-duration event and every full realization affects eligible targets.
+
+The same placements are used across models, policies, signs and severity ladders. This pairing makes performance differences attributable to the intervention or recovery rule rather than a different set of difficult hours. Seeds are descriptive replicates, not independent repetitions of the underlying weather and demand history.
+
+\newpage
+\section*{3. Causal recovery and anomaly detection}
+For target hour $\tau$, demand is available through $\tau-1$ and completed weather buckets through $\tau-2$. Missing hours stay on the chronological grid before lags or rolling summaries are computed. Earlier source history is preserved. Later observations cannot revise earlier repairs. No hidden clean values or artificial failure labels are provided to recovery.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{lX}\toprule Policy & Information used at the damaged source hour \\
+\midrule
+Raw/native & No repair. HGB and RF accept numerical NaN; Ridge and individual naive baselines abstain if required inputs are absent. \\
+W-FF6 & Last received same-station temperature, at most six hours old. \\
+W-D24 & Same-station temperature exactly 24 hours earlier; otherwise W-FF6. \\
+W-SP & Mean of simultaneous other-station temperatures after learned monthly station offsets; otherwise W-D24. \\
+W-AVG & Ridge-only mean of available stations and updated heating/cooling terms; unavailable if all stations are missing. \\
+D-FF3 & Last received demand, at most three hours old. \\
+D-D24 & Demand exactly 24 hours earlier; otherwise D-FF3. \\
+D-W168 & Demand exactly 168 hours earlier; otherwise D-FF3. \\
+D-MIX & Equal mean of available 24/168-hour donors; one donor if only one exists; otherwise D-FF3. \\
+Detect-demand & Flag numerical anomalies, exclude flagged donors and apply D-MIX. \\
+Detect-weather & Flag anomalies simultaneously across stations, exclude flagged donors and apply W-SP. \\
+\bottomrule\end{tabularx}
+\caption{Repairs use received observations only. A reconstructed value never becomes a donor. W-AVG changes the regional mean; it does not reconstruct individual station predictors.}
+\end{table}
+Spatial offsets are development-period median differences between station pairs, calculated by UTC month. At least 200 observed pairs are required; an all-development fallback is used when a month has too few. If no valid donor offset exists, that donor is unavailable. All-station loss removes the spatial option, so W-SP falls back to same-station temporal information.
+
+The demand detector combines unusually large relative one-hour changes (99.9th percentile) and deviations from the available daily/weekly seasonal mean (99.5th percentile). Nonpositive and infinite demand is also flagged. Temperature detection combines deviation from the median adjusted other stations (at least two donors; 99.5th percentile) and same-station 24-hour change (99.9th percentile). These are fixed, simple rules, not detectors trained to recognize the artificial labels.
+
+All scores and flags are computed from the received stream, before correction. Flags do not recursively alter later detector scores. Pilot calibration ends in 2021; final calibration ends in 2022. No holdout thresholds are fitted. Every repair records its method and exact donors, enabling independent checks of donor availability, age and reconstructed values.
+
+\newpage
+\section*{4. What the measurements mean}
+\textbf{Coverage} is the percentage of the fixed intended targets with a finite forecast. MAE and RMSE describe only forecasts that exist, so the valid count and coverage accompany them. A low conditional MAE with poor coverage is not equivalent to reliable forecasting.
+
+The common \textbf{affected cohort} is defined from source-to-feature dependencies before recovery. It includes all targets whose inputs structurally depend on injected values, even when a transformation or model happens to cancel the effect. Model-specific footprints are saved separately. Full-population, annual, high-demand, during-event and post-event slices make it possible to distinguish local damage from diluted annual averages. High demand uses the development-only threshold of 63,989.2 MWh.
+
+\subsection*{Matched accuracy and restored availability}
+Clean versus raw comparisons use the timestamps where both forecasts exist. Clean versus recovered comparisons use their own finite intersection. Accuracy recovery uses the three-way intersection:
+\[
+R=100\,\frac{\operatorname{MAE}_{raw}-\operatorname{MAE}_{recovered}}
+{\operatorname{MAE}_{raw}-\operatorname{MAE}_{clean}}.
+\]
+The percentage is undefined for an empty intersection or a degradation denominator no greater than $10^{-6}$ MWh. Negative values and values above 100 are retained when defined. This avoids forcing an improvement interpretation when the corruption did not harm the raw forecast.
+
+When raw has no forecast but recovery produces one, there is no raw error to subtract. Instead, the study measures \textbf{restored forecast count}, recovered error and original clean error on exactly those restored timestamps. For 24-hour demand gaps, the Ridge-F comparison is:
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Policy & Restored targets & Clean MAE & Recovered MAE & Excess MAE \\
+\midrule
+D-D24 & 6,590.6 & 412.1 & 675.1 & 263.0 \\
+D-W168 & 6,590.6 & 412.1 & 943.1 & 530.9 \\
+D-MIX & 6,590.6 & 412.1 & 729.1 & 316.9 \\
+\bottomrule\end{tabular}
+\caption{Means across five seeds on each seed's restored timestamps; errors in MWh. The source tables also retain RMSE, per-seed counts, lost forecasts and coverage changes.}
+\end{table}
+\subsection*{Detector effects and uncertainty}
+The original clean forecast remains the principal benchmark. A second clean run applies the detector policy without artificial corruption. This separates the detector's own cost from incremental damage under the same policy. Changes outside the original affected set are retained rather than hidden.
+
+Five-seed summaries contain the mean, sample standard deviation, median, minimum, maximum and number of undefined results. Figure bands show one descriptive standard deviation, \emph{not} confidence intervals or significance. MAE and RMSE are recomputed within each realization; annual RMSE values are not averaged to manufacture pooled RMSE.
+
+Saved forecasts use actual changed float64 values and explicit status, with unchanged predictions recovered from one clean reference array. No small differences are discarded and no subtraction/addition delta is used. Every forecast-metric and comparison row is independently reconstructed from these delivered artifacts during final validation.
+
+\newpage
+\section*{5. Random temperature missingness}
+\fig{weather_missingness.png}{1.0}{Affected-target error and coverage as temperature deletion increases. Raw Ridge-F has no forecast on an affected target; that absence is shown in the coverage panel rather than assigned an error. Bands show five-seed sample SD.}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrr}\toprule Model & Policy & Affected MAE (mean $\pm$ SD) & Coverage (\%) \\
+\midrule
+Ridge-F & raw & N/A & 0.00 \\
+Ridge-F & W-FF6 & 405.4 $\pm$ 1.3 & 99.18 \\
+Ridge-F & W-D24 & 412.8 $\pm$ 1.2 & 99.65 \\
+Ridge-F & W-SP & 412.6 $\pm$ 1.7 & 99.98 \\
+Ridge-F & W-AVG & 412.3 $\pm$ 1.8 & 97.01 \\
+HGB-C & raw & 646.2 $\pm$ 2.1 & 100.00 \\
+HGB-C & W-FF6 & 526.4 $\pm$ 1.3 & 100.00 \\
+HGB-C & W-D24 & 535.7 $\pm$ 1.1 & 100.00 \\
+HGB-C & W-SP & 538.5 $\pm$ 2.3 & 100.00 \\
+\bottomrule\end{tabular}
+\caption{The 40\% temperature-deletion case. Conditional MAE is in MWh; N/A means no valid forecast on the affected cohort.}
+\end{table}
+At 40\% deletion, W-FF6 reduced HGB-C affected MAE from 646.2 to 526.4 MWh at full coverage. Ridge-F W-SP restored 99.98\% coverage, versus 99.18\% for W-FF6 and 97.01\% for W-AVG. Their conditional errors cover different subsets and must not be ranked in isolation. Native missingness support preserves HGB-C availability but does not itself preserve accuracy.
+
+\newpage
+\section*{6. Station outages and loss of redundancy}
+\fig{station_outages.png}{0.94}{All 15 station subsets at a 24-hour duration, in a fixed subset order. Values are five-seed means. Gray cells have no forecasts. Missing stations reduce the information available for both prediction and spatial recovery.}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrr}\toprule Model & Policy & All-station MAE (mean $\pm$ SD) & Coverage (\%) \\
+\midrule
+Ridge-F & raw & N/A & 0.00 \\
+Ridge-F & W-SP & 428.7 $\pm$ 11.8 & 99.59 \\
+HGB-C & raw & 714.8 $\pm$ 109.8 & 100.00 \\
+HGB-C & W-SP & 592.8 $\pm$ 78.2 & 100.00 \\
+\bottomrule\end{tabular}
+\caption{A 24-hour outage at all four stations. W-SP uses its temporal fallback because no simultaneous station donor remains.}
+\end{table}
+W-SP reduced HGB-C MAE from 714.8 to 592.8 MWh and restored 99.59\% Ridge-F coverage. W-FF6 had lower conditional Ridge-F error but covered only 25.03\% of affected targets. Its six-hour limit cannot span a full-day outage. W-AVG cannot recover all-station loss. The delivered duration figure provides the paired 1, 3, 6, 12 and 24-hour DFW comparison.
+
+\newpage
+\section*{7. Demand gaps and delayed consequences}
+\fig{demand_propagation.png}{0.98}{A source gap remains in historical inputs after current telemetry resumes. The dependency panel uses the saved seed-101 January 24-hour event; gray columns are targets outside the fixed eligible cohort. Other panels summarize five seeds.}
+A 24-hour gap has a \textbf{191-target-hour structural footprint} in the full forecasting models: $24+167$. A weekly rolling feature remains damaged until the last missing source hour leaves its window. This explains why checking only the outage interval would miss much of the impact. Individual naive forecasts have shorter, lag-specific footprints. Delayed backfill, which could shorten these effects, is outside this study.
+\begin{table}[H]\centering\small
+\begin{tabular}{llrr}\toprule Model & Policy & Affected MAE (mean $\pm$ SD) & Coverage (\%) \\
+\midrule
+HGB-B & raw & 2,349.9 $\pm$ 222.0 & 100.00 \\
+HGB-B & D-FF3 & 2,186.8 $\pm$ 205.0 & 100.00 \\
+HGB-B & D-D24 & 760.2 $\pm$ 56.9 & 100.00 \\
+HGB-B & D-W168 & 1,011.1 $\pm$ 69.3 & 100.00 \\
+HGB-B & D-MIX & 806.6 $\pm$ 62.3 & 100.00 \\
+Ridge-F & raw & N/A & 0.00 \\
+Ridge-F & D-FF3 & 4,151.4 $\pm$ 251.9 & 1.58 \\
+Ridge-F & D-D24 & 675.1 $\pm$ 42.6 & 100.00 \\
+Ridge-F & D-W168 & 943.1 $\pm$ 69.3 & 100.00 \\
+Ridge-F & D-MIX & 729.1 $\pm$ 55.3 & 100.00 \\
+\bottomrule\end{tabular}
+\caption{24-hour demand gaps. Error and restored coverage can move differently; seasonal recovery does not recreate the original demand exactly.}
+\end{table}
+
+\newpage
+\section*{8. Numerical errors are harder than obvious gaps}
+\fig{numerical_corruption.png}{1.0}{Balanced spikes and signed sustained biases. Raw and detector-policy forecasts use identical injected positions. The all-station temperature case tests a common bias that other stations cannot easily reveal.}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrr}\toprule Maximum-severity example & Model & Raw MAE & Detector-policy MAE \\
+\midrule
+Spikes 20\% & HGB-B & 676.5 & 632.6 \\
+Spikes 20\% & Ridge-F & 842.0 & 585.7 \\
+Bias +20\% & HGB-B & 1,538.9 & 1,557.4 \\
+Bias +20\% & Ridge-F & 1,725.9 & 1,739.7 \\
+All-station +5C & Ridge-F & 449.2 & 449.1 \\
+All-station +5C & HGB-C & 582.0 & 582.2 \\
+\bottomrule\end{tabular}
+\caption{Five-seed mean affected MAE on matched raw/detector finite intersections, in MWh. Demand correction uses D-MIX; temperature correction uses W-SP. The +20\% Ridge-F detector case has 99.51\% affected coverage; the table compares only its matched valid timestamps. These are descriptive examples from the complete grid, not a selection rule.}
+\end{table}
+For 20\% spikes, correction reduced Ridge-F MAE from 842.0 to 585.7 MWh. In contrast, correction increased HGB-B MAE under +20\% sustained bias from 1,538.9 to 1,557.4 MWh. A numerical error looks like an observation, so ordinary missing-value handling does not remove it. A detector must distinguish it from genuine rapid demand or weather changes. Correction can also substitute a seasonal value that is a poor match for the current day. Therefore, even successful anomaly detection does not guarantee better forecasts.
+
+Bias signs are retained separately. Common station bias is difficult for spatial checks because the donors move together. The complete grid retains every magnitude, scope, seed and policy, including unfavorable correction outcomes.
+
+\newpage
+\section*{9. Detection quality and clean-reference costs}
+\fig{detector_controls.png}{1.0}{Observed-cell alert rates on clean references, forecast cost on clean inputs, and recall against artificial injection labels. The recall panels pool descriptive counts across the displayed configurations; they are not independent-sample statistical claims.}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}\toprule Model & Detector & Original MAE & Detector MAE & Change \\
+\midrule
+HGB-B & Demand & 489.5 & 532.0 & 42.5 \\
+RF-B & Demand & 547.6 & 588.5 & 40.9 \\
+Ridge-F & Demand & 410.3 & 457.5 & 47.1 \\
+Persistence & Demand & 1,518.0 & 1,558.8 & 40.8 \\
+Daily naive & Demand & 2,383.2 & 2,419.5 & 36.4 \\
+Weekly naive & Demand & 4,454.3 & 4,441.0 & -13.2 \\
+Ridge-F & Weather & 410.3 & 410.0 & -0.3 \\
+HGB-C & Weather & 535.4 & 535.5 & 0.1 \\
+\bottomrule\end{tabular}
+\caption{Zero-corruption holdout controls, in MWh, on matched valid forecasts. Positive change means applying the detector made the clean-reference forecast worse.}
+\end{table}
+At the largest magnitudes, demand detection found 99.23\% of injected spike cells but only 7.70\% of sustained-bias cells (both signs pooled). Temperature detection found 0.32\% of all-station $\pm5\,^{\circ}$C bias cells. Shared bias largely evades spatial disagreement checks. The clean detector cost is reported separately from incremental corruption damage. False positives refer to artificial injection labels; original observations have no verified fault labels. Clean alerts may reflect genuine unusual conditions.
+
+\newpage
+\section*{10. Predetermined event traces}
+\fig{traces_demand.png}{1.0}{HGB-B forecasts around the first January, April, July and October seed-101 events, each with a 24-hour demand gap. Shading denotes the target hours whose origins are inside the source outage. Gaps denote unavailable forecasts or pre-existing cohort exclusions.}
+The trace dates were selected by calendar order before inspecting forecast errors. Each plot uses the same damaged stream for raw and repaired forecasts. The clean prediction is a counterfactual reference from the original observations; it is not an input to the recovery method.
+
+The plots span the propagation tail, rather than stopping when telemetry resumes. Daily-seasonal reconstruction can preserve a plausible demand pattern while still differing from the actual day. The relationship between raw, clean and repaired curves can therefore vary across seasons and events. A visually favorable quarter is not used to justify a universal recovery claim.
+
+A separate delivered trace figure applies the same January/April/July/October selection to a 24-hour all-station weather outage with Ridge-F. It shows unavailable raw forecasts as gaps and the temporally restored W-SP forecasts. Together, these views explain the two different questions: whether a forecast exists and how accurate it is when it exists.
+
+The trace inventory records scenario IDs, source onset times, model, policy and the selection rule. All figures are derived from delivered predictions and masks; none is a conceptual drawing presented as an experimental result.
+
+\newpage
+\section*{11. Verification, limitations and next steps}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{Xr}\toprule Completed check & Result \\
+\midrule
+Primary configurations / failure realizations & 95 / 475 \\
+Primary evaluations / clean controls & 4,335 / 46 \\
+Weather-independent input checks & 770 passed \\
+Engineering pilot / reproducibility replay & 140 / 913 \\
+Total saved logical evaluations & 5,434 \\
+Automated tests, including unchanged historical tests & 100 passed \\
+Forecast metrics and comparisons reconstructed & All saved rows \\
+Original scientific files preserved & 198 \\
+\bottomrule\end{tabularx}
+\caption{Completion is based on saved checkpoints, hashes and reconstruction checks, not on recovery improving the forecast.}
+\end{table}
+The original dataset checksum remains:\par
+{\small\ttfamily c4fc9d0c55b7e95754786ea8e06c374cd131c6d4c9591b779a7a4b5afd10dac8}\par
+October model binaries, predictions, reports and time-log entries are unchanged. HGB and Ridge clean predictions reproduce exactly in preflight; the RF maximum difference is about $2.2\times10^{-11}$ MWh, below the $10^{-6}$ absolute and $10^{-10}$ relative tolerances. The seed-101 replay also passes these tolerances with exact masks and statuses.
+
+The executed environment is CPython 3.12.16, NumPy 2.5.4, pandas 3.1.0, scikit-learn 1.9.1, SciPy 1.18.1 and PyArrow 26.0.0. Remaining versions are pinned in the constraints file. CPU parallelism is bounded; the environment's physical-core detection warning fell back to logical cores and did not invalidate the results. Runtime and actual timestamps are recorded in the phase and run manifests.
+
+A separate donor audit checks all saved repairs against received finite observations, excluding flagged donors and future information, and reconciles detection counts and aggregate exports. The PDF was compiled and every page was visually reviewed. The final archive preserves all scientific inputs and outputs, including Git-ignored data and models; its copy-and-replace workflow requires no deletion or renaming of pre-existing files.
+
+\textbf{Limits of inference.} These are synthetic interventions on October's naturally complete target population, not estimates of real outage frequencies. The holdout had already been inspected for EDA. Sparse station coverage, genuine weather extremes, label uncertainty, unmeasured publication latency and the no-backfill assumption limit operational generalization. Five seeds quantify placement variability, not confidence about future years. Native missingness support and fixed simple detectors are not robustness-aware training.
+
+Known historical manifest discrepancies are preserved: 46 of 49 raw-manifest entries reconcile, with a missing historical split EIA extract and changed EIA/NOAA manifest JSONs; historical report checksums also differ from older manifests. The accepted combined sources and frozen dataset remain available, so no historical reacquisition or reconstruction was necessary for November.
+
+\textbf{December direction.} Use the measured differences between coverage restoration, accuracy recovery and false-alert costs to specify the next experiments. Stale or delayed telemetry, timestamp shifts, mixed faults and robustness-aware retraining remain outside this completed grid and need their own design. Keep the original benchmark, paired source interventions and fixed-population reporting as the basis for those comparisons. The proposed 89-hour activity breakdown is provided separately for researcher verification; no unverified November hours were inserted into the administrative log.
+\end{document}

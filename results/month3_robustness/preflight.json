@@ -1,0 +1,64 @@
+{
+  "cohorts": {
+    "holdout": 25065,
+    "pilot": 8207
+  },
+  "completed_at": "2026-12-04T15:44:20.068636+00:00",
+  "event_months": 48,
+  "model_parity": {
+    "hist_gradient_boosting": {
+      "max_absolute_difference": 0.0,
+      "n": 25065,
+      "nan_probe_valid_n": {
+        "all": 32,
+        "one": 32
+      }
+    },
+    "random_forest": {
+      "max_absolute_difference": 2.1827872842550278e-11,
+      "n": 25065,
+      "nan_probe_valid_n": {
+        "all": 32,
+        "one": 32
+      }
+    },
+    "ridge": {
+      "max_absolute_difference": 0.0,
+      "n": 25065,
+      "nan_probe_valid_n": {
+        "all": 0,
+        "one": 0
+      }
+    }
+  },
+  "placement_note": "Every maximum-duration event and every complete realization has eligible affected targets. Short event windows excluded by the fixed clean cohort are retained, recorded, and never resampled.",
+  "preservation": {
+    "changed": [],
+    "extensions": [
+      "README.md",
+      "Makefile",
+      ".gitignore",
+      "docs/research_protocol.md"
+    ],
+    "missing": [],
+    "protected_files": 198,
+    "status": "passed"
+  },
+  "started_at": "2026-12-04T15:44:14.611940+00:00",
+  "status": "passed",
+  "versions": {
+    "PyYAML": "6.0.3",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.8",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "pytest": "9.2.0",
+    "python": "3.12.16",
+    "requests": "2.34.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "zero_eligible_event_windows": 9
+}

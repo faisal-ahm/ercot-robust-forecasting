@@ -34,3 +34,7 @@ Thumbs.db
 *.egg-info/
 .cache/
 results/month2_benchmark/models/
+
+# November detailed computational artifacts remain in the complete delivery ZIP.
+results/month3_robustness/runs/
+results/month3_robustness/models/*.joblib

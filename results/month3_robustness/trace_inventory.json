@@ -1,0 +1,66 @@
+[
+  {
+    "figure": "traces_weather",
+    "model": "ridge",
+    "policy": "W-SP",
+    "scenario_id": "weather_multi_40333f954556_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-01-06 21:00:00+00:00"
+  },
+  {
+    "figure": "traces_weather",
+    "model": "ridge",
+    "policy": "W-SP",
+    "scenario_id": "weather_multi_40333f954556_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-04-07 23:00:00+00:00"
+  },
+  {
+    "figure": "traces_weather",
+    "model": "ridge",
+    "policy": "W-SP",
+    "scenario_id": "weather_multi_40333f954556_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-07-07 15:00:00+00:00"
+  },
+  {
+    "figure": "traces_weather",
+    "model": "ridge",
+    "policy": "W-SP",
+    "scenario_id": "weather_multi_40333f954556_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-10-18 20:00:00+00:00"
+  },
+  {
+    "figure": "traces_demand",
+    "model": "hist_gradient_boosting",
+    "policy": "D-D24",
+    "scenario_id": "demand_gap_34d640f10711_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-01-06 21:00:00+00:00"
+  },
+  {
+    "figure": "traces_demand",
+    "model": "hist_gradient_boosting",
+    "policy": "D-D24",
+    "scenario_id": "demand_gap_34d640f10711_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-04-07 23:00:00+00:00"
+  },
+  {
+    "figure": "traces_demand",
+    "model": "hist_gradient_boosting",
+    "policy": "D-D24",
+    "scenario_id": "demand_gap_34d640f10711_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-07-07 15:00:00+00:00"
+  },
+  {
+    "figure": "traces_demand",
+    "model": "hist_gradient_boosting",
+    "policy": "D-D24",
+    "scenario_id": "demand_gap_34d640f10711_s101",
+    "selection": "seed 101; first January/April/July/October event; maximum severity",
+    "source_start": "2023-10-18 20:00:00+00:00"
+  }
+]

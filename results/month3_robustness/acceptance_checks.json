@@ -1,0 +1,104 @@
+{
+  "comparison_rows_reconstructed": 53780,
+  "completed_at": "2026-12-04T15:15:59.875215+00:00",
+  "figures": {
+    "figures": 8,
+    "groups": 6,
+    "visually_reviewed": true
+  },
+  "forecast_metric_rows_reconstructed": 75516,
+  "logical_evaluations": 5434,
+  "no_absolute_sandbox_dependencies_in_new_code": true,
+  "no_deletions_or_renames_required": true,
+  "no_git_commit_or_push": true,
+  "no_human_hours_attested": true,
+  "no_unicode_en_dash_in_new_docs": true,
+  "pdf": {
+    "all_pages_visually_reviewed": true,
+    "compiler": "pdfTeX 1.40.26 / LaTeX2e 2024-11-01; local format/font-map initialization repaired before the successful portable build",
+    "pages": 11,
+    "sha256": "7b357a4ab2e89fa24bf167c640a8e96d19c4efa4b56e362bf2cc0f606e660fe4",
+    "tex_sha256": "3b81005a1a54e728fe1cb010624d1ff8b327f2614b582f355529fc8d62c4c00e"
+  },
+  "post_compaction_full_validation": {
+    "comparison_rows": 53780,
+    "completed_at": "2026-12-04T15:15:53.353397+00:00",
+    "evaluations": 5434,
+    "forecast_metric_rows": 75516,
+    "seconds": 274.31493045800005,
+    "status": "passed"
+  },
+  "prediction_compaction": {
+    "after_bytes": 112004171,
+    "before_bytes": 211147958,
+    "checkpoint_changes": "Output byte checksums only; experiment identities and run timestamps retained",
+    "completed_at": "2026-12-04T15:10:54.574449+00:00",
+    "encoding": "Parquet Zstandard level 19, byte-stream split for numeric columns, no dictionary",
+    "equality_check_validation": {
+      "mutations_rejected": [
+        "signed_zero",
+        "adjacent_float",
+        "status",
+        "target_index",
+        "null_location",
+        "schema"
+      ],
+      "status": "passed",
+      "unchanged_table_accepted": true
+    },
+    "exact_float_bits_indices_statuses_nulls_and_schema": true,
+    "experiment_specification_file_sha256": "16d91f2b9ba04e08987392ff41cb4225953637de1408a7bafb7c0442dfa358a4",
+    "independent_audit": {
+      "before_hashes_match_precompaction_archive": 5434,
+      "checkpoint_only_output_hash_changes": 581,
+      "current_prediction_hashes_match": 5434,
+      "source_specification_unchanged": true,
+      "status": "passed"
+    },
+    "reencoded_files": 5434,
+    "scope": "November prediction files only; original artifacts and frozen science unchanged",
+    "status": "passed",
+    "verified_files": 5434
+  },
+  "preservation": {
+    "changed": [],
+    "extensions": [
+      "README.md",
+      "Makefile",
+      ".gitignore",
+      "docs/research_protocol.md"
+    ],
+    "missing": [],
+    "protected_files": 198,
+    "status": "passed"
+  },
+  "primary_realizations": 475,
+  "replay": {
+    "atol": 1e-06,
+    "completed_at": "2026-12-04T07:22:04.291805+00:00",
+    "evaluations": 913,
+    "max_abs_difference": 2.9103830456733704e-11,
+    "rtol": 1e-10,
+    "status": "passed"
+  },
+  "status": "passed",
+  "supporting_audit": {
+    "aggregate_tables": 12,
+    "completed_at": "2026-12-04T07:25:37.954200+00:00",
+    "detection_rows": 813,
+    "donors": 4240461,
+    "repairs": 3494293,
+    "scenarios": 581,
+    "status": "passed"
+  },
+  "tests": {
+    "elapsed_seconds": 12.26,
+    "historical_tests_unchanged": 62,
+    "new_tests": 38,
+    "passed": 100,
+    "warnings": [
+      "Container physical-core detection fell back to logical cores; computation workers were explicitly bounded."
+    ]
+  },
+  "weather_negative_controls": 770
+}

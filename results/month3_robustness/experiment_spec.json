@@ -1,0 +1,125 @@
+{
+  "contract": {
+    "cohort_sha256": "0389ce7b428b05bf47a8ffb4edb648ba7fd460c4fe423fbbadf3c569f3a3339b",
+    "config": {
+      "block_duration": 24,
+      "demand_durations": [
+        1,
+        2,
+        3,
+        6,
+        12,
+        24
+      ],
+      "demand_ff_hours": 3,
+      "demand_magnitudes": [
+        0.01,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "detector_quantiles": {
+        "demand_change": 0.999,
+        "demand_seasonal": 0.995,
+        "temperature_spatial": 0.995,
+        "temperature_temporal": 0.999
+      },
+      "epsilon_mwh": 1e-06,
+      "expected": {
+        "configurations": 95,
+        "controls": 46,
+        "negative_controls": 770,
+        "pilot": 140,
+        "primary": 4335,
+        "realizations": 475,
+        "replay": 913
+      },
+      "holdout_end": "2025-12-31T23:00:00Z",
+      "holdout_start": "2023-01-01T00:00:00Z",
+      "missing_rates": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "model_seed": 42,
+      "multi_durations": [
+        6,
+        24
+      ],
+      "offset_min_pairs": 200,
+      "parity_atol": 1e-06,
+      "parity_rtol": 1e-10,
+      "pilot_year": 2022,
+      "seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "single_durations": [
+        1,
+        3,
+        6,
+        12,
+        24
+      ],
+      "spike_rate": 0.01,
+      "tail_guard": 168,
+      "temperature_magnitudes": [
+        1,
+        3,
+        5
+      ],
+      "version": 1,
+      "weather_ff_hours": 6,
+      "workers": 4
+    },
+    "dataset_sha256": "c4fc9d0c55b7e95754786ea8e06c374cd131c6d4c9591b779a7a4b5afd10dac8",
+    "models": {
+      "hgb_C": "bb3fcd126c8682f878db0f84f9ba776fab1bc2b857871b92bacc44fb02fd5f11",
+      "hist_gradient_boosting": "c1e26db58c2e2279291ffb593c2e81b3e74c23861a65ddcc8609294d65b68902",
+      "random_forest": "a18d07604379d3478682a5b792f43511ac2eb933ffea4d4d7b730e885d701b17",
+      "ridge": "9953ee0f1187910d9a5c6b78f7c1b6e6bf804e8da86a69dc317c24940d2528a5"
+    },
+    "numerical_versions": {
+      "PyYAML": "6.0.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "pyarrow": "26.0.0",
+      "python": "3.12.16",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.7.0"
+    },
+    "october_spec_sha256": "1055457ff06e0c0c9ad9503cef6e213260be177058b81aa308e969a7c4a05318",
+    "recovery_sha256": "1a6a4c17192db530fb9dcbaf16623f73fd5828b0abc727b0c13c1244de5164cc",
+    "science": {
+      "src/ercot_robust/robustness/__init__.py": "c957cffa6a4e4d3cf5ad0c288a0768e1fd9f404bd0ab592dd80ba885c3fde090",
+      "src/ercot_robust/robustness/evaluation.py": "eb3d16740f03b1f290ebf4eb9f9f8d2f08f07f4f3813ec5f94a4ff8870106ddb",
+      "src/ercot_robust/robustness/experiments.py": "801936faa87fdef7f22e443d89f114fa53c9fcaa326c935a968f5f3eb65f20e8",
+      "src/ercot_robust/robustness/inputs.py": "20c22741a65a869ac5e95c390f578b217f52277e90ca2743da36dd8bac5e3340",
+      "src/ercot_robust/robustness/recovery.py": "e5a847a051d022e3ec7fce78ad6bb6991ae16fa54516d6fbaa4ca3864fe9e30f",
+      "src/ercot_robust/robustness/scenarios.py": "997306b756fe059e62f370e0e12ced464fa935b7f6cf37759715418c247add7e"
+    }
+  },
+  "counts": {
+    "configurations": 95,
+    "controls": 46,
+    "negative_controls": 770,
+    "pilot": 140,
+    "primary": 4335,
+    "realizations": 475,
+    "replay": 913
+  },
+  "detector_controls": "clean original plus same-policy no-injection counterfactual",
+  "fingerprint": "bca11c99e859e8ff81efe23d172ec10c7ebbc14004e9d4b592f5d0542e1aa006",
+  "frozen_at": "2026-12-04T07:03:26.484362+00:00",
+  "pilot_cohort_sha256": "13423d6419a189fb6825f83529bf41490cb394b9e4d58e06ecc4dc4cffaa9c0a",
+  "pilot_fingerprint": "fa023757c03620488905373b595d31062e46473c87982d385bfe1b04d7426c47",
+  "prediction_storage": "direct changed float64 values and explicit statuses; no arithmetic deltas",
+  "source_semantics": "persistent history damage, no backfill"
+}

@@ -97,3 +97,38 @@ September acquisition/preprocessing remains available through `scripts/run_month
 - `docs/leakage_availability_protocol.md` and `docs/time_alignment_spec.md`: forecast-origin and completed-weather-bucket rules.
 
 Source-control code/configuration, tests, compact result tables, figures, specification/manifest, report pair and documentation. Keep raw/processed data, prediction files, fitted models, caches and report-build intermediates out of Git. The transfer ZIP includes the complete working tree and generated research artifacts.
+
+
+## November 2026: observation-failure and recovery study
+
+Month 3 extends the frozen October benchmark with source-level failures, causal recovery, fixed-cohort coverage/error comparisons, detector controls and validated scenario checkpoints. The complete delivery includes 475 primary failure realizations across five seeds, 4,335 primary plus 46 control evaluations, 770 weather input-invariance checks, a 140-evaluation engineering pilot and a 913-evaluation replay. Detailed outputs and ignored scientific binaries are included in the ZIP.
+
+Start with [Windows copy/setup/verification instructions](docs/month3_windows_setup.md). The [implemented protocol](docs/month3_robustness_protocol.md) explains methods and storage. Read the [November PDF](reports/monthly/2026-11_progress_report.pdf), [delivery inventory summary](docs/month3_delivery_summary.md), and [proposed activity review](docs/month3_activity_review.md). Historical reports and time-log entries are preserved; the proposed 89 hours require researcher verification. Actual execution timestamps are recorded separately.
+
+Quick commands from the repository root, after installing the pinned dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_month3.py --stage preflight
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts\run_month3.py --stage validate --quick
+```
+
+The full computational work is already included. Use `--resume` only with a matching frozen environment. `--stage validate` reconstructs all forecast metrics from saved predictions; `--stage analyze` regenerates the figures and summaries; `--stage build-report` compiles only November. See the Windows guide for the exact supported stages and how to preserve local Git history.
+
+### Install the November delivery on Windows
+
+Back up the existing repository first. Extract `ercot-robust-forecasting_november_2026.zip`, then copy the **contents** of its single `ercot-robust-forecasting` folder into `D:\Projects\UTA_Volunteering\2026_Fall\repo\ercot-robust-forecasting\ercot-robust-forecasting`. Replace matching files and retain your existing `.git`. No existing files need deletion or renaming. The destination should directly contain `pyproject.toml`, `src`, `configs`, `data`, `results`, `reports` and `scripts`.
+
+In PowerShell, create an appropriate Python 3.12 environment (or reuse an already compatible one) and install the pinned dependencies:
+
+```powershell
+Set-Location 'D:\Projects\UTA_Volunteering\2026_Fall\repo\ercot-robust-forecasting\ercot-robust-forecasting'
+py -3.12 --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]" -c requirements\month3-constraints.txt
+.\.venv\Scripts\python.exe scripts\run_month3.py --stage versions
+```
+
+Then run the three quick-verification commands above. For recomputation/resume, use the recorded Python 3.12.16 environment; the detailed guide explains patch-version fingerprint checks and separate-copy replay. The included compiled PDF needs no LaTeX installation. To compile it yourself with `pdflatex` installed, run `.\.venv\Scripts\python.exe scripts\run_month3.py --stage build-report`.
+
+November prediction Parquets use lossless compact storage so the complete ordinary ZIP remains practical to download. Every prediction bit, status, target index, null location and schema was checked before checkpoint output hashes were refreshed. The full audit is `results/month3_robustness/prediction_storage_compaction.json`; the optional `scripts/compact_month3_predictions.py` is unnecessary on this already compacted delivery.

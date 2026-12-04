@@ -1,0 +1,24 @@
+version: 1
+seeds: [101, 202, 303, 404, 505]
+model_seed: 42
+workers: 4
+pilot_year: 2022
+holdout_start: '2023-01-01T00:00:00Z'
+holdout_end: '2025-12-31T23:00:00Z'
+missing_rates: [0.05, 0.10, 0.20, 0.30, 0.40]
+single_durations: [1, 3, 6, 12, 24]
+multi_durations: [6, 24]
+demand_durations: [1, 2, 3, 6, 12, 24]
+demand_magnitudes: [0.01, 0.05, 0.10, 0.20]
+temperature_magnitudes: [1, 3, 5]
+spike_rate: 0.01
+block_duration: 24
+tail_guard: 168
+weather_ff_hours: 6
+demand_ff_hours: 3
+offset_min_pairs: 200
+detector_quantiles: {demand_change: 0.999, demand_seasonal: 0.995, temperature_spatial: 0.995, temperature_temporal: 0.999}
+epsilon_mwh: 0.000001
+parity_atol: 0.000001
+parity_rtol: 0.0000000001
+expected: {configurations: 95, realizations: 475, primary: 4335, controls: 46, negative_controls: 770, pilot: 140, replay: 913}

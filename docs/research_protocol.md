@@ -136,3 +136,8 @@ The next phase will apply missing, stale, delayed, shifted and corrupted inputs 
 ### Observed Month-2 selection
 
 The frozen reference is HistGradientBoosting with set B (demand and calendar), 400 iterations and 31 leaves. Ridge selects F with alpha 10; Random Forest selects B with depth 24 and minimum leaf size 5. Ridge ranks best on the later holdout, while HGB remains the reference selected without that holdout. This change in ranking is retained as a generalization finding. The reference does not consume weather inputs, so later weather-only failures require a weather-dependent comparator; the reference is a useful control, not evidence of weather-telemetry robustness. Daily peak-magnitude error is insensitive to a one-hour shift on most days, which explains persistence's small value; compare it with high-demand hourly errors rather than using it as a model-selection score.
+
+
+## November extension
+
+The implemented [Month 3 robustness protocol](month3_robustness_protocol.md) applies controlled source failures and causal repairs to frozen October models, with a separately identified supplementary HGB-C comparator. The original 25,065-target holdout cohort is preserved. Forecast availability, matched errors, restored-forecast accuracy and clean detector effects are reported separately. A distinct 2022 engineering cohort is not interpreted as out-of-time validation. The [approved planning specification](month3_implementation_specification.md) and [activity review](month3_activity_review.md) distinguish planned research allocation from actual execution.
